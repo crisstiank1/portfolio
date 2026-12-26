@@ -299,21 +299,16 @@ em {
 pre {
   font: inherit;
   padding: 0.6em 1em;
-  animation: type 1.6s steps(18);
+  box-sizing: content-box;
+  width: 17ch;
+  height: 4lh;
+  font-variant-ligatures: none;
 }
 pre span {
   color: #f5efff;
 }
 pre b {
-  animation: blink 0.9s 4;
-}
-@keyframes type {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
+  animation: blink 0.9s infinite;
 }
 @keyframes blink {
   50% {

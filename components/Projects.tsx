@@ -149,6 +149,17 @@ function Gallery({
     </figure>
   );
 }
+function revealTechnology(button: HTMLButtonElement) {
+  delete button.dataset.dismissed;
+  const label = button.querySelector("span")!;
+  const center = button.getBoundingClientRect().left + button.offsetWidth / 2;
+  const edge = label.offsetWidth / 2 + 8;
+  const shift = Math.max(
+    edge - center,
+    Math.min(0, innerWidth - edge - center),
+  );
+  button.style.setProperty("--shift", shift + "px");
+}
 export function Details({
   index,
   t,
@@ -191,8 +202,31 @@ export function Details({
             <ul className={styles.stack}>
               {p.technologies?.map(({ name, icon }) => (
                 <li key={name}>
-                  <Image src={icon} width={24} height={24} alt="" unoptimized />
-                  {name}
+                  <button
+                    type="button"
+                    aria-label={name}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.stopPropagation();
+                        e.currentTarget.dataset.dismissed = "true";
+                      }
+                    }}
+                    onPointerEnter={(e) => revealTechnology(e.currentTarget)}
+                    onFocus={(e) => revealTechnology(e.currentTarget)}
+                    onClick={(e) => {
+                      e.currentTarget.focus();
+                      revealTechnology(e.currentTarget);
+                    }}
+                  >
+                    <Image
+                      src={icon}
+                      width={24}
+                      height={24}
+                      alt=""
+                      unoptimized
+                    />
+                    <span aria-hidden="true">{name}</span>
+                  </button>
                 </li>
               ))}
             </ul>

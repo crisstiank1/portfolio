@@ -66,16 +66,39 @@
   border-radius: 0;
 }
 .stack li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.78em;
+  position: relative;
+}
+.stack button {
+  width: 46px;
+  height: 46px;
   background: #160c26;
   border: 1px solid #65318c;
-  color: #f1ddff;
-  border-radius: 8px;
-  padding: 3px 9px;
+  border-radius: 9px;
 }
+.stack button:is(:hover, :focus) {
+  background: #271144;
+  border-color: #c87aff;
+}
+.stack button span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  z-index: 2;
+  font-size: 14px;
+  white-space: nowrap;
+  color: white;
+  background: #170829;
+  border: 1px solid #ad66ee;
+  border-radius: 6px;
+  padding: 4px 9px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.stack button:is(:hover, :focus):not([data-dismissed]) span {
+  visibility: visible;
+}
+
 @media (max-width: 960px) {
   .gallery {
     grid-row: 1;
@@ -120,4 +143,7 @@
 .created time {
   font-weight: 600;
   color: #f1e7ff;
+}
+.stack:has(button:focus-visible) button:not(:focus) span {
+  visibility: hidden;
 }
