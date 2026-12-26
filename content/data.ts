@@ -26,6 +26,7 @@ type Project = {
   stack?: string[];
   url?: string;
   repo?: string;
+  repoCreatedAt?: string;
   gallery?: {
     src: string | Local;
     thumbnail: string | Local;
@@ -43,6 +44,7 @@ type Project = {
 export const projects: Project[] = [
   {
     name: "DocuCloud",
+    repoCreatedAt: "2025-09-30T19:07:42Z",
     image: "/docucloud/05-480.webp",
     description: {
       es: "Organiza archivos, clasifícalos por nombre y elige quién puede verlos o editarlos.",

@@ -2,7 +2,12 @@ import DocuCloudCover from "./DocuCloudCover";
 import styles from "./ProjectGallery.module.css";
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { projects } from "../content/data";
 import type { Copy, Language } from "../content/messages";
@@ -161,6 +166,20 @@ export function Details({
         {p.overview ? (
           <>
             <strong>{p.status?.[lang]}</strong>
+            {p.repoCreatedAt && (
+              <div className={styles.created}>
+                <CalendarDays aria-hidden="true" />
+                <span>
+                  {t.repoCreated}{" "}
+                  <time dateTime={p.repoCreatedAt}>
+                    {new Intl.DateTimeFormat(lang, {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    }).format(new Date(p.repoCreatedAt))}
+                  </time>
+                </span>
+              </div>
+            )}
             <p>{p.overview[lang]}</p>
             <p>{p.role?.[lang]}</p>
             {p.contributions?.map(({ area, text }) => (

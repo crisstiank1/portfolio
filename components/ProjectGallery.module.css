@@ -104,3 +104,20 @@
   display: block;
   outline: none;
 }
+
+.created {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0.4em 0 1.2em;
+  font-size: 0.86em;
+  color: #cbb8ea;
+}
+.created svg {
+  flex: none;
+  color: #cf8aff;
+}
+.created time {
+  font-weight: 600;
+  color: #f1e7ff;
+}
