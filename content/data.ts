@@ -56,8 +56,8 @@ export const projects: Project[] = [
       en: "Team project · SENA ADSO",
     },
     role: {
-      es: "Lideré el proyecto y diseñé la arquitectura del backend. También trabajé en la interfaz y en el clasificador de documentos.",
-      en: "I led the project and designed the backend architecture. I also worked on the user interface and the document classifier.",
+      es: "Lideré el proyecto y diseñé la arquitectura del backend. Me encargué de definir los requisitos, elaborar la documentación técnica y crear los diagramas del sistema.",
+      en: "I led the project and designed the backend architecture. I defined the requirements, wrote the technical documentation and created the system diagrams.",
     },
     overview: {
       es: "DocuCloud reúne los archivos en una biblioteca donde cada usuario puede organizarlos, buscarlos y decidir quién puede verlos o editarlos.",

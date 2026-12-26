@@ -100,6 +100,10 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
     "display",
     isMobile ? "none" : "block",
   );
+  await expect(page.locator(".veil")).toHaveCSS("animation-name", "breeze");
+  const arcs = page.locator(".energy path:visible");
+  await expect(arcs).toHaveCount(isMobile ? 2 : 4);
+  await expect(arcs.first()).toHaveCSS("animation-name", "trace");
   const avatar = page.locator(".avatar img");
   const bounds = await avatar.boundingBox();
   const header = await page.locator("header").boundingBox();
@@ -118,6 +122,7 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
     "animation-play-state",
     "paused",
   );
+  await expect(arcs.first()).toHaveCSS("animation-play-state", "paused");
   await expect(page.locator("footer .hud")).toHaveCSS(
     "animation-play-state",
     "running",
@@ -125,6 +130,8 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(ring).toHaveCSS("animation-name", "none");
   await expect(page.locator(".dust")).toBeHidden();
+  await expect(page.locator(".energy")).toBeHidden();
+  await expect(page.locator(".veil")).toBeHidden();
   await expect(avatar).toHaveCSS("transform", "none");
 });
 test("full sections share the document and restore the overview", async ({

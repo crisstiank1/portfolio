@@ -1104,27 +1104,44 @@ footer .logo {
   );
   mix-blend-mode: screen;
   transform: translate(-50%, -50%);
-  animation: moonlight 8s ease-in-out infinite alternate;
+  animation: moonlight 5s ease-in-out infinite alternate;
 }
+
+/* Moving sky samples are masked at the edges to exclude buildings and the moon. */
 .cloud {
-  background: url(/mist.webp) center/100% 100%;
+  background: url(/sky.webp) 0 0 / 100% 100% no-repeat;
   mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse, black 8%, transparent 70%);
-  animation: clouds 52s ease-in-out infinite alternate;
+  mask-image: radial-gradient(ellipse, black 26%, transparent 70%);
+  animation: clouds 17s ease-in-out infinite alternate;
 }
 .far {
-  width: 46%;
-  height: 40%;
-  top: 5%;
-  left: 33%;
+  width: 37%;
+  height: 33%;
+  background-size: 333.33% 333.33%;
+  background-position: 7% 48%;
+  left: 28%;
+  top: 12%;
+  animation-delay: -6s;
 }
 .near {
-  width: 54%;
-  height: 35%;
-  top: 34%;
-  left: 55%;
-  animation-duration: 32s;
-  animation-delay: -19s;
+  width: 38%;
+  height: 27%;
+  background-size: 333.33% 400%;
+  background-position: 4% 48%;
+  top: 40%;
+  left: 3%;
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+.veil {
+  mix-blend-mode: normal;
+  width: 39%;
+  height: 33%;
+  top: 22%;
+  left: 60%;
+  background-size: 400% 400%;
+  background-position: 3% 49%;
+  animation: breeze 10s ease-in-out -5s infinite alternate;
 }
 .windows {
   inset: 0;
@@ -1137,16 +1154,46 @@ footer .logo {
   mask: repeating-linear-gradient(0deg, black 0 2px, transparent 2px 5px);
   animation: lights 9s ease-in-out infinite;
 }
-.energy {
-  left: 34.6%;
-  top: 42.5%;
-  width: 27%;
-  height: 18%;
-  border-radius: 50%;
-  transform: rotate(2deg);
-  animation: orbit 13s linear infinite;
+
+.panorama .energy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ffddff;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  mask-image: linear-gradient(
+    90deg,
+    black 46%,
+    transparent 46.5% 49%,
+    black 49.5%
+  );
 }
-.energy:after,
+.energy path {
+  stroke-dasharray: 0.45 1.4 9 89.15;
+  filter: drop-shadow(0 0 3px #ef4aff);
+  animation: trace linear infinite;
+}
+.energy path:nth-child(even) {
+  animation-direction: reverse;
+  stroke: #f9afff;
+}
+.beacon {
+  left: 47.8%;
+  top: 13%;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    white 2%,
+    #f99aff88 10%,
+    transparent 65%
+  );
+  transform: translate(-50%, -50%);
+  animation: beacon 5s ease-in-out infinite;
+}
 .reflection:after {
   content: "";
   position: absolute;
@@ -1158,10 +1205,7 @@ footer .logo {
   height: 3px;
   border-radius: 50%;
 }
-.energy:after {
-  offset-path: ellipse(50% 50% at 50% 50%);
-  animation: trace 12s linear infinite;
-}
+
 .reflection {
   left: 30%;
   width: 70%;
@@ -1223,17 +1267,30 @@ footer .logo {
   }
   to {
     opacity: 0.8;
-    transform: translate(-49.5%, -51%) scale(1.04);
+    transform: translate(-49%, -52%) scale(1.13);
   }
 }
 @keyframes clouds {
   from {
-    transform: translateX(-16%);
-    opacity: 0.28;
+    transform: translate(-47%, 8%) scale(1);
+    opacity: 0.48;
   }
   to {
-    transform: translateX(18%);
-    opacity: 0.6;
+    transform: translate(52%, -9%) scale(1.18);
+    opacity: 0.92;
+  }
+}
+@keyframes breeze {
+  from {
+    transform: translate(41%, -12%) scaleY(-0.85) rotate(-19deg);
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.48;
+  }
+  to {
+    transform: translate(-46%, 18%) scaleY(-1.2) rotate(-24deg);
+    opacity: 0.24;
   }
 }
 @keyframes lights {
@@ -1251,18 +1308,27 @@ footer .logo {
     opacity: 0.67;
   }
 }
-@keyframes orbit {
+@keyframes beacon {
   0%,
+  75%,
   100% {
-    opacity: 0.45;
+    opacity: 0.18;
   }
-  50% {
-    opacity: 0.92;
+  84% {
+    opacity: 1;
   }
 }
 @keyframes trace {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
   to {
-    offset-distance: 100%;
+    stroke-dashoffset: -100;
   }
 }
 @keyframes water {
@@ -1340,7 +1406,7 @@ footer .logo {
     font-size: clamp(8px, 2.05vw, 13px);
   }
   .windows,
-  .energy {
+  .energy path:nth-child(n + 3) {
     display: none;
   }
   .dust {
@@ -1359,6 +1425,7 @@ footer .logo {
   .reflection,
   .windows,
   .energy,
+  .beacon,
   .moon {
     display: none;
   }
