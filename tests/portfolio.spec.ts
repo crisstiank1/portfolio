@@ -102,6 +102,14 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
   );
   await expect(page.locator(".veil")).toHaveCSS("animation-name", "wind");
   const arcs = page.locator(".energy .stream:visible");
+  await expect(page.locator(".energy ellipse")).toHaveCount(0);
+  await expect(page.locator(".energy .wing:visible")).toHaveCount(
+    isMobile ? 8 : 16,
+  );
+  await expect(page.locator(".track-depth").first()).toHaveAttribute(
+    "transform",
+    /translate.+rotate.+scale/,
+  );
   await expect(arcs).toHaveCount(isMobile ? 4 : 8);
   await expect(arcs.first()).toHaveCSS("animation-name", "trace");
   await expect(page.locator(".orbit").first()).toHaveCSS(

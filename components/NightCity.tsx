@@ -1,34 +1,48 @@
 import { useId } from "react";
 import Image from "next/image";
 
-// The light winds down the spire in perspective. Each stroke continues
-// behind the skyline or in front of it, according to its depth.
+// Each track is drawn face-on at radius 100. Rotate it first, then
+// project it onto the skyline so the lights slow down at the turns.
 const rings = [
-  {
-    rear: "M 534 151 C 449 130 523 123 600 129 S 682 161 594 171",
-    front: "M 595 171 C 481 179 360 198 444 219 Q 462 224 498 227",
-    flare: [656, 154],
-    speed: 6.5,
-  },
-  {
-    rear: "M 481 242 C 278 202 405 190 522 186 S 830 203 681 238 Q 619 252 539 257",
-    front: "M 469 249 C 405 222 696 205 663 237 Q 654 245 609 250",
-    flare: [733.25, 218.42],
-    speed: 9,
-  },
-  {
-    rear: "M 695 225 C 799 192 515 188 506 218 Q 502 224 538 228",
-    front: "M 611 234 C 672 259 364 238 539 270",
-    flare: [507.46, 215.48],
-    speed: 8,
-  },
-  {
-    rear: "M 368 298 C 217 273 412 266 506 254 S 763 206 777 225",
-    front: "M 475 268 C 445 244 576 241 644 261",
-    flare: [340.91, 292.94],
-    speed: 11,
-  },
+  { height: 147, radius: 88, depth: 19, tilt: 5, seconds: 7, phase: -1.2 },
+  { height: 198, radius: 163, depth: 33, tilt: -7, seconds: 11, phase: -5.8 },
+  { height: 225, radius: 112, depth: 21, tilt: 4, seconds: 8, phase: -2.7 },
+  { height: 243, radius: 56, depth: 11, tilt: -3, seconds: 6, phase: -4.2 },
 ];
+
+// Tangent fins break away from the luminous rail and merge back into it.
+function Rotor() {
+  return (
+    <>
+      <circle r="100" className="track" />
+      <circle r="106" pathLength="100" className="telemetry" />
+      <circle r="94" pathLength="100" className="induction" />
+      {[0, 180].map((angle) => (
+        <g key={angle} transform={`rotate(${angle})`}>
+          <path
+            className="wing"
+            d="M-81 -59 A100 100 0 0 1 65 -76 Q46 -92 12 -96 Q-39 -103 -81 -59Z"
+          />
+          <path
+            className="rail"
+            d="M-92 -39 A100 100 0 0 1 70 -71 M78 -62 A100 100 0 0 1 88 -47"
+          />
+          <path
+            className="inlay"
+            d="M-58 -81 Q7 -135 67 -74 M-32 -94 Q17 -106 38 -92 M-70 -72 Q-43 -105 -5 -111"
+          />
+          <path className="core" d="M-44 -90 A100 100 0 0 1 51 -86" />
+          <path
+            className="spark"
+            d="M-16 -100 Q-1 -101 0 -118 Q1 -101 16 -100 Q1 -99 0 -82 Q-1 -99 -16 -100"
+          />
+          <circle cx="74" cy="-67" r="1.35" fill="#fff" />
+        </g>
+      ))}
+      <circle r="100" pathLength={100} className="stream" />
+    </>
+  );
+}
 
 // Positions follow the lit façades, and stay attached to the moving city.
 const blocks = [
@@ -50,80 +64,44 @@ const blocks = [
 ];
 
 function OrbitLayer({ front = false }: { front?: boolean }) {
-  const id = useId();
+  const clip = useId();
   return (
-    <g className="energy">
-      <defs>
-        <linearGradient id={id}>
-          <stop stopColor="#e978ff" stopOpacity=".08" />
-          <stop offset=".1" stopColor="#ffbaff" />
-          <stop offset=".42" stopColor="#a52aff" stopOpacity=".56" />
-          <stop offset=".75" stopColor="#f689ff" />
-          <stop offset=".965" stopColor="#fff6ff" />
-          <stop offset="1" stopColor="#ff73ff" stopOpacity=".88" />
-        </linearGradient>
-      </defs>
-      {rings.map((ring, i) => {
-        const curve = front ? ring.front : ring.rear;
-        const [x, y] = ring.flare;
-        return (
+    <g className="energy" opacity={front ? 1 : 0.82}>
+      {front && (
+        <defs>
+          <clipPath id={clip}>
+            <rect x="-128" width="256" height="128" />
+          </clipPath>
+        </defs>
+      )}
+      {rings.map(({ height, radius, depth, tilt, seconds, phase }) => (
+        <g
+          key={height}
+          className="track-depth"
+          transform={`translate(574 ${height}) rotate(${tilt}) scale(${radius / 100} ${depth / 100})`}
+        >
           <g
-            key={ring.speed}
-            className="orbit"
+            className="swivel"
             style={{
-              animationDuration: ring.speed * 2 + "s",
-              animationDelay: -i * 3.7 + "s",
+              animationDuration: seconds * 2 + "s",
+              animationDelay: phase + "s",
             }}
           >
-            <g stroke={`url(#${id})`}>
-              <path d={curve} className="glow" />
-              <path d={curve} className="bloom" />
-              <path d={curve} className="halo" />
-              <path d={curve} className="filament" transform="translate(2 2)" />
-            </g>
-            <path
-              d={curve}
-              className="spray"
-              pathLength={100}
-              transform="translate(-1 -2.3)"
-              style={{ animationDuration: ring.speed * 2 + "s" }}
-            />
-            <path
-              className="ion"
-              d={curve}
-              pathLength={100}
-              style={{ animationDuration: ring.speed * 1.5 + "s" }}
-            />
-            <path
-              d={curve}
-              pathLength={100}
-              className="wake"
-              style={{
-                animationDuration: ring.speed + "s",
-                animationDelay: -(i + 1) * 1.4 + "s",
-              }}
-            />
-            <path
-              d={curve}
-              pathLength={100}
-              className="stream"
-              style={{
-                animationDuration: ring.speed + "s",
-                animationDelay: -(i + 1) * 1.4 + "s",
-              }}
-            />
-            {!front && (
-              <g transform={`translate(${x} ${y})`}>
-                <path
-                  className="spark"
-                  d="M-11 0 Q-.8 -.55 0 -8 Q.55 -.7 11 0 Q.7 .5 0 8 Q-.65 .65 -11 0"
-                  style={{ animationDelay: -i * 1.6 + "s" }}
-                />
+            {/* The skyline hides the rear half. Both projections share the same timing. */}
+            <g clipPath={front ? `url(#${clip})` : undefined}>
+              <g
+                className="orbit"
+                style={{
+                  animationDuration: seconds + "s",
+                  animationDelay: phase + "s",
+                }}
+              >
+                <Rotor />
               </g>
-            )}
+            </g>
           </g>
-        );
-      })}
+        </g>
+      ))}
     </g>
   );
 }
