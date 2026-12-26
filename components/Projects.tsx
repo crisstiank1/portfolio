@@ -99,21 +99,39 @@ function Gallery({
     <figure className={styles.gallery}>
       <a
         className={styles.screen}
-        href={shot.src}
+        href={typeof shot.src === "string" ? shot.src : shot.src[lang]}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Image src={shot.src} alt={shot.alt[lang]} unoptimized fill />
+        {shot.cover ? (
+          <DocuCloudCover lang={lang} />
+        ) : (
+          <Image
+            src={typeof shot.src === "string" ? shot.src : shot.src[lang]}
+            alt={shot.alt[lang]}
+            unoptimized
+            fill
+          />
+        )}
       </a>
       <div className={styles.thumbs}>
         {images.map((photo, i) => (
           <button
-            key={photo.src}
+            key={photo.alt.es}
             aria-label={photo.alt[lang]}
             aria-pressed={i === current}
             onClick={() => choose(i)}
           >
-            <Image src={photo.thumbnail} alt="" unoptimized fill />
+            <Image
+              src={
+                typeof photo.thumbnail === "string"
+                  ? photo.thumbnail
+                  : photo.thumbnail[lang]
+              }
+              alt=""
+              unoptimized
+              fill
+            />
           </button>
         ))}
       </div>

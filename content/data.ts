@@ -27,8 +27,9 @@ type Project = {
   url?: string;
   repo?: string;
   gallery?: {
-    src: string;
-    thumbnail: string;
+    src: string | Local;
+    thumbnail: string | Local;
+    cover?: boolean;
     height: number;
     alt: Local;
     caption: Local;
@@ -84,6 +85,26 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/crisstiank1/DocuCloud-app",
     gallery: [
+      {
+        cover: true,
+        src: {
+          es: "/docucloud/presentation-es.webp",
+          en: "/docucloud/presentation-en.webp",
+        },
+        thumbnail: {
+          es: "/docucloud/thumb-es.webp",
+          en: "/docucloud/thumb-en.webp",
+        },
+        height: 900,
+        alt: {
+          es: "Portada de DocuCloud con el logo de la nube y el documento",
+          en: "DocuCloud cover with its cloud and document logo",
+        },
+        caption: {
+          es: "DocuCloud · Archivos en la nube",
+          en: "DocuCloud · Files in the cloud",
+        },
+      },
       {
         src: "/docucloud/05-1600.webp",
         thumbnail: "/docucloud/05-480.webp",

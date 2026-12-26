@@ -89,3 +89,9 @@
 :global(.detail) article:has(.gallery) {
   gap: clamp(24px, 4vw, 70px);
 }
+.gallery .screen svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
