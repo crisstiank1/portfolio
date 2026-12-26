@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import styles from "./ProjectGallery.module.css";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
@@ -50,9 +51,9 @@ export function Carousel({
         <Image
           unoptimized
           width={260}
-          height={130}
+          height={item.gallery ? 146 : 130}
           src={item.image}
-          alt={t.preview}
+          alt={item.gallery?.[0].alt[lang] ?? t.preview}
         />
         <div>
           <h3 aria-live="polite">{item.name}</h3>
@@ -80,6 +81,46 @@ export function Carousel({
     </div>
   );
 }
+function Gallery({
+  images,
+  lang,
+}: {
+  images: NonNullable<(typeof projects)[number]["gallery"]>;
+  lang: Language;
+}) {
+  const [current, choose] = useState(0);
+  const shot = images[current];
+  return (
+    <figure className={styles.gallery}>
+      <a
+        className={styles.screen}
+        href={shot.src}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Image src={shot.src} alt={shot.alt[lang]} unoptimized fill />
+      </a>
+      <div className={styles.thumbs}>
+        {images.map((photo, i) => (
+          <button
+            key={photo.src}
+            aria-label={photo.alt[lang]}
+            aria-pressed={i === current}
+            onClick={() => choose(i)}
+          >
+            <Image src={photo.thumbnail} alt="" unoptimized fill />
+          </button>
+        ))}
+      </div>
+      <figcaption aria-live="polite">
+        <span>
+          {current + 1} / {images.length}
+        </span>
+        {shot.caption[lang]}
+      </figcaption>
+    </figure>
+  );
+}
 export function Details({
   index,
   t,
@@ -94,10 +135,26 @@ export function Details({
     <>
       <div>
         <h2>{p.name}</h2>
-        <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
-        <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
-        <p>{p.status?.[lang] || t.preview}</p>
-
+        {p.overview ? (
+          <>
+            <strong>{p.status?.[lang]}</strong>
+            <p>{p.role?.[lang]}</p>
+            <p>{p.overview[lang]}</p>
+            <p>{p.architecture?.[lang]}</p>
+            <h3>{t.tech}</h3>
+            <ul className={styles.stack}>
+              {p.technologies?.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
+            <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
+            <p>{p.status?.[lang] || t.preview}</p>
+          </>
+        )}
         {p.repo && (
           <a href={p.repo} target="_blank" rel="noopener noreferrer">
             GitHub
@@ -109,18 +166,19 @@ export function Details({
           </a>
         )}
       </div>
-      <div>
-        {(p.gallery || [p.image]).map((src) => (
+      {p.gallery?.length ? (
+        <Gallery key={p.name} images={p.gallery} lang={lang} />
+      ) : (
+        <div>
           <Image
-            key={src}
             width={920}
             height={460}
-            src={src}
+            src={p.image}
             alt={p.name}
             unoptimized
           />
-        ))}
-      </div>
+        </div>
+      )}
     </>
   );
 }
