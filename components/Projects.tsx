@@ -1,3 +1,4 @@
+import DocuCloudCover from "./DocuCloudCover";
 import styles from "./ProjectGallery.module.css";
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -48,13 +49,17 @@ export function Carousel({
         initial={{ opacity: 0.5, x: 5 }}
         animate={{ opacity: 1, x: 0 }}
       >
-        <Image
-          unoptimized
-          width={260}
-          height={item.gallery ? 146 : 130}
-          src={item.image}
-          alt={item.gallery?.[0].alt[lang] ?? t.preview}
-        />
+        {item.name === "DocuCloud" ? (
+          <DocuCloudCover lang={lang} />
+        ) : (
+          <Image
+            unoptimized
+            width={260}
+            height={item.gallery ? 146 : 130}
+            src={item.image}
+            alt={item.gallery?.[0].alt[lang] ?? t.preview}
+          />
+        )}
         <div>
           <h3 aria-live="polite">{item.name}</h3>
           <p>{item.description?.[lang] || t.preview}</p>

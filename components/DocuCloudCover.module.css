@@ -1,0 +1,41 @@
+.cover {
+  flex-shrink: 0;
+  aspect-ratio: 520/292;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid #2564bb;
+}
+.line {
+  filter: drop-shadow(0 0 5px #16bfff);
+}
+.near {
+  filter: drop-shadow(0 0 5px #007bff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    animation: scan 4.8s ease-in-out infinite alternate;
+  }
+  .near {
+    animation: flow 10s ease-in-out infinite alternate;
+  }
+  .far {
+    animation: flow 16s ease-in-out -8s infinite alternate-reverse;
+  }
+  .cover[data-visible="false"] g,
+  .cover[data-visible="false"] rect {
+    animation-play-state: paused;
+  }
+}
+@keyframes scan {
+  to {
+    transform: translateX(208px);
+  }
+}
+@keyframes flow {
+  from {
+    transform: translate(-24px, 4px);
+  }
+  to {
+    transform: translate(23px, -5px);
+  }
+}

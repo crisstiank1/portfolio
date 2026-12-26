@@ -468,7 +468,7 @@ img[src="/github.svg"] {
   gap: 1.6vw;
   flex: 1;
 }
-.slide img {
+.slide > :is(img, svg) {
   width: 48%;
 }
 h3 {
@@ -596,7 +596,7 @@ footer .logo {
   .carousel {
     gap: 6px;
   }
-  .slide img {
+  .slide > :is(img, svg) {
     width: 41%;
   }
   .tech li {
@@ -647,7 +647,7 @@ footer .logo {
     font-size: 14px;
     right: 4%;
   }
-  .slide img {
+  .slide > :is(img, svg) {
     max-width: 300px;
   }
   .slide {
@@ -819,7 +819,7 @@ footer .logo {
     text-align: center;
     gap: 10px;
   }
-  .slide img {
+  .slide > :is(img, svg) {
     width: 95%;
   }
 }
