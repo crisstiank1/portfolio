@@ -3,6 +3,11 @@ import { useInView } from "motion/react";
 import type { Language } from "../content/messages";
 import styles from "./DocuCloudCover.module.css";
 
+function wave(y: number, amplitude: number, phase: number) {
+  const period = `c 66.67 ${-amplitude} 133.33 ${-amplitude} 200 0 s 133.33 ${amplitude} 200 0 `;
+  return `M ${-phase} ${y} ` + period.repeat(3);
+}
+
 export default function DocuCloudCover({ lang }: { lang: Language }) {
   const ref = useRef<SVGSVGElement>(null);
   const visible = useInView(ref);
@@ -51,13 +56,13 @@ export default function DocuCloudCover({ lang }: { lang: Language }) {
           ))}
         </g>
       </g>
-      <g fill="none" stroke="url(#dc-light)">
+      <g fill="none" stroke="#43baff">
         <g className={styles.far}>
           {Array.from({ length: 8 }, (_, i) => (
             <path
               key={i}
               opacity={0.12 + i * 0.04}
-              d={`M-100 ${250 + i * 4} C150 ${128 + i * 9} 272 ${362 - i * 10} 620 ${32 + i * 6}`}
+              d={wave(227 + i * 2, 34 - i * 2, 35 + i * 7)}
             />
           ))}
         </g>
@@ -67,7 +72,8 @@ export default function DocuCloudCover({ lang }: { lang: Language }) {
               key={i}
               strokeWidth={i === 0 ? 2.7 : 1}
               opacity={i === 0 ? 1 : 0.4}
-              d={`M-100 ${308 - i * 4} C126 ${195 + i * 9} 319 ${335 - i * 7} 620 ${54 + i * 8}`}
+              stroke={i === 0 ? "#9aedff" : "#228cff"}
+              d={wave(250 + i * 2, 42 - i * 3, 60 - i * 8)}
             />
           ))}
         </g>

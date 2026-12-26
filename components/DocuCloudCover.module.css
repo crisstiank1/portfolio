@@ -13,13 +13,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .line {
-    animation: scan 4.8s ease-in-out infinite alternate;
+    animation: scan 3.5s ease-in-out infinite alternate;
   }
   .near {
-    animation: flow 10s ease-in-out infinite alternate;
+    animation: flow 7s linear infinite;
   }
   .far {
-    animation: flow 16s ease-in-out -8s infinite alternate-reverse;
+    animation: flow 14s linear -4s infinite reverse;
   }
   .cover[data-visible="false"] g,
   .cover[data-visible="false"] rect {
@@ -31,11 +31,9 @@
     transform: translateX(208px);
   }
 }
+/* Un ciclo recorre exactamente un período de la onda SVG. */
 @keyframes flow {
-  from {
-    transform: translate(-24px, 4px);
-  }
   to {
-    transform: translate(23px, -5px);
+    transform: translateX(-400px);
   }
 }
