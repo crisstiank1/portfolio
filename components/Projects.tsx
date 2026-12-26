@@ -92,23 +92,35 @@ export function Details({
   const p = projects[index];
   return (
     <>
-      <h3>{p.name}</h3>
-      <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
-      <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
-      <p>{p.status?.[lang] || t.preview}</p>
-      {(p.gallery || [p.image]).map((src) => (
-        <Image key={src} width={460} height={230} src={src} alt={p.name} />
-      ))}
-      {p.repo && (
-        <a href={p.repo} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-      )}
-      {p.url && (
-        <a href={p.url} target="_blank" rel="noopener noreferrer">
-          {t.visit}
-        </a>
-      )}
+      <div>
+        <h2>{p.name}</h2>
+        <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
+        <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
+        <p>{p.status?.[lang] || t.preview}</p>
+
+        {p.repo && (
+          <a href={p.repo} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        )}
+        {p.url && (
+          <a href={p.url} target="_blank" rel="noopener noreferrer">
+            {t.visit}
+          </a>
+        )}
+      </div>
+      <div>
+        {(p.gallery || [p.image]).map((src) => (
+          <Image
+            key={src}
+            width={920}
+            height={460}
+            src={src}
+            alt={p.name}
+            unoptimized
+          />
+        ))}
+      </div>
     </>
   );
 }

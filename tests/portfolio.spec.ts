@@ -12,26 +12,28 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
   await page.locator('nav a[href="#skills"]').click();
   await expect(page).toHaveURL(/#skills$/);
   await page.getByText(t.cv).click();
-  await expect(page.getByRole("dialog")).toContainText(t.soon);
+  await expect(page.locator("output.cv-status")).toContainText(t.soon);
   await page.keyboard.press("Escape");
   await page.locator(".lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
-  await expect(page.locator("dialog")).toBeHidden();
+  await expect(page.locator(".detail li")).toHaveCount(10);
+  await page.getByRole("button", { name: messages.en.back }).click();
+  await expect(page.locator(".detail")).toHaveCount(0);
   await expect(page.locator("meta[name=description]")).toHaveAttribute(
     "content",
     messages.en.tag,
   );
   await page.getByText(messages.en.more).click();
-  await expect(page.getByRole("dialog")).toContainText(messages.en.growth);
-  await page.getByRole("button", { name: messages.en.close }).click();
+  await expect(page.locator(".detail")).toContainText(messages.en.growth);
+  await page.getByRole("button", { name: messages.en.back }).click();
   await expect(page.getByText(messages.en.more)).toBeFocused();
   expect(errors).toEqual([]);
 });
 test("skills and projects", async ({ page, isMobile }) => {
-  await expect(page.locator("#skills li")).toHaveText(featured);
+  await expect(page.locator("#resumen-skills li")).toHaveText(featured);
   await page.getByText(t.all).click();
-  await expect(page.locator("dialog li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveCount(10);
   await page.keyboard.press("Escape");
   const slider = page.locator(".carousel");
   await slider.press("ArrowRight");
@@ -55,7 +57,7 @@ test("skills and projects", async ({ page, isMobile }) => {
     });
   } else await page.getByLabel(t.next).click();
   await page.getByText(t.details).click();
-  await expect(page.getByRole("dialog")).toContainText(projects[1].name);
+  await expect(page.locator(".detail")).toContainText(projects[1].name);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: projects[0].name }).click();
   await expect(slider.locator("h3")).toHaveText(projects[0].name);
@@ -124,4 +126,32 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
   await expect(ring).toHaveCSS("animation-name", "none");
   await expect(page.locator(".dust")).toBeHidden();
   await expect(avatar).toHaveCSS("transform", "none");
+});
+test("full sections share the document and restore the overview", async ({
+  page,
+}) => {
+  const trigger = page.locator("#resumen-skills button");
+  await trigger.scrollIntoViewIfNeeded();
+  const start = await page.evaluate(() => scrollY);
+  await trigger.click();
+  await expect(page.locator(".detail h1")).toBeFocused();
+  await expect(page.locator(".hero")).toBeHidden();
+  await expect(page.locator("dialog")).toHaveCount(0);
+  expect(
+    await page.locator(".detail").evaluate((el) => el.clientWidth),
+  ).toBeGreaterThan(page.viewportSize()!.width * 0.9);
+  await page.goBack();
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(start, 0);
+  await page.goForward();
+  await expect(page.locator(".detail li")).toHaveCount(10);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeVisible();
+  await page.getByText(t.details).click();
+  await page.locator(".choices button").last().click();
+  await expect(page.locator(".case-study h2")).toHaveText(projects[1].name);
+  await page.reload();
+  await expect(page.locator(".case-study h2")).toHaveText(projects[1].name);
+  await page.getByRole("button", { name: t.back }).click();
+  await expect(page.locator(".hero")).toBeVisible();
 });

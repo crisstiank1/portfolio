@@ -110,7 +110,7 @@ export default function Hero({ t }: { t: Copy }) {
           <b>▏</b>
         </pre>
       </div>
-      <a className="scroll" href="#sobre">
+      <a className="scroll" href="#resumen">
         <Mouse />
         {t.scroll}
         <ChevronDown />
