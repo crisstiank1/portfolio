@@ -59,7 +59,16 @@
   flex-wrap: wrap;
   margin: 10px 0 24px;
 }
+.stack li img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 0;
+}
 .stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.78em;
   background: #160c26;
   border: 1px solid #65318c;

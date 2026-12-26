@@ -36,8 +36,8 @@ type Project = {
   }[];
   role?: Local;
   overview?: Local;
-  architecture?: Local;
-  technologies?: string[];
+  contributions?: { area: string; text: Local }[];
+  technologies?: { name: string; icon: string }[];
   status?: Local;
 };
 export const projects: Project[] = [
@@ -54,34 +54,53 @@ export const projects: Project[] = [
       en: "Team project · SENA ADSO",
     },
     role: {
-      es: "Fui líder del proyecto y arquitecto backend. Desarrollé DocuCloud en equipo con Emmanuel Seguro, Oscar Petro y Mateo Vásquez.",
-      en: "I was the project lead and backend architect. I built DocuCloud with Emmanuel Seguro, Oscar Petro, and Mateo Vásquez.",
+      es: "Lideré el proyecto y diseñé la arquitectura del backend. También trabajé en la interfaz y en el clasificador de documentos.",
+      en: "I led the project and designed the backend architecture. I also worked on the user interface and the document classifier.",
     },
     overview: {
-      es: "DocuCloud reúne los documentos en una biblioteca para encontrar archivos dispersos, evitar copias innecesarias y controlar el acceso. Cada usuario puede subir archivos de hasta 50 MB, organizarlos en carpetas, añadir etiquetas y marcar favoritos.",
-      en: "DocuCloud brings scattered documents into one library so users can find files, avoid unnecessary copies and control access. Users can upload files up to 50 MB, organize them in folders, add tags and mark favorites.",
+      es: "DocuCloud reúne los archivos en una biblioteca donde cada usuario puede organizarlos, buscarlos y decidir quién puede verlos o editarlos.",
+      en: "DocuCloud brings files into one library where users can organize them, search for them and choose who can view or edit them.",
     },
-    architecture: {
-      es: "El navegador transfiere los archivos directamente a Amazon S3 mediante URLs prefirmadas. El backend gestiona los permisos y consulta un microservicio en Python para sugerir categorías.",
-      en: "The browser transfers files directly to Amazon S3 using presigned URLs. The backend manages permissions and calls a Python microservice to suggest categories.",
-    },
+    contributions: [
+      {
+        area: "Backend",
+        text: {
+          es: "Con Spring Boot gestioné los permisos de acceso y generé URLs prefirmadas para transferir archivos directamente entre el navegador y Amazon S3.",
+          en: "I used Spring Boot to manage access permissions and generate presigned URLs for direct file transfers between the browser and Amazon S3.",
+        },
+      },
+      {
+        area: "Frontend",
+        text: {
+          es: "En Vue y TypeScript trabajé en la biblioteca de archivos, la búsqueda con filtros y la selección de permisos al compartir documentos.",
+          en: "I worked on the file library, search filters and sharing permissions in Vue and TypeScript.",
+        },
+      },
+      {
+        area: "Python",
+        text: {
+          es: "Trabajé en el microservicio de FastAPI que analiza el nombre del archivo y sugiere una categoría. El usuario puede revisar el nivel de confianza y corregir la sugerencia.",
+          en: "I worked on the FastAPI service that analyzes file names and suggests categories. Users can review the confidence score and correct the suggestion.",
+        },
+      },
+    ],
     technologies: [
-      "Vue 3",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Java 21",
-      "Spring Boot 3",
-      "Spring Security",
-      "JWT",
-      "PostgreSQL",
-      "Redis",
-      "Python",
-      "FastAPI",
-      "spaCy",
-      "scikit-learn",
-      "AWS S3",
-      "Docker",
+      { name: "Vue 3", icon: "/vuejs.svg" },
+      { name: "TypeScript", icon: "/docucloud/typescript.svg" },
+      { name: "Vite", icon: "/docucloud/vitejs.svg" },
+      { name: "Tailwind CSS", icon: "/docucloud/tailwindcss.svg" },
+      { name: "Java 21", icon: "/java.svg" },
+      { name: "Spring Boot 3", icon: "/docucloud/springboot.svg" },
+      { name: "Spring Security", icon: "/docucloud/springsecurity.svg" },
+      { name: "JWT", icon: "/docucloud/jwt.svg" },
+      { name: "PostgreSQL", icon: "/postgresql.svg" },
+      { name: "Redis", icon: "/docucloud/redis.svg" },
+      { name: "Python", icon: "/docucloud/python.svg" },
+      { name: "FastAPI", icon: "/docucloud/fastapi.svg" },
+      { name: "spaCy", icon: "/docucloud/spacy.svg" },
+      { name: "scikit-learn", icon: "/docucloud/scikitlearn.svg" },
+      { name: "AWS S3", icon: "/docucloud/amazons3.svg" },
+      { name: "Docker", icon: "/docker.svg" },
     ],
     repo: "https://github.com/crisstiank1/DocuCloud-app",
     gallery: [

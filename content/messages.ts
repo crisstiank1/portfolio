@@ -36,6 +36,7 @@ export const messages = {
     preview: "Vista provisional",
     pending: "Información pendiente",
     tech: "Tecnologías",
+    repository: "Ver repositorio en GitHub",
     description: "Descripción",
     talk: "Hablemos",
     question:
@@ -89,6 +90,7 @@ export const messages = {
     preview: "Placeholder preview",
     pending: "Information pending",
     tech: "Technologies",
+    repository: "View repository on GitHub",
     description: "Description",
     talk: "Let’s talk",
     question:

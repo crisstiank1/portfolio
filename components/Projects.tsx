@@ -161,13 +161,20 @@ export function Details({
         {p.overview ? (
           <>
             <strong>{p.status?.[lang]}</strong>
-            <p>{p.role?.[lang]}</p>
             <p>{p.overview[lang]}</p>
-            <p>{p.architecture?.[lang]}</p>
+            <p>{p.role?.[lang]}</p>
+            {p.contributions?.map(({ area, text }) => (
+              <p key={area}>
+                <b>{area}.</b> {text[lang]}
+              </p>
+            ))}
             <h3>{t.tech}</h3>
             <ul className={styles.stack}>
-              {p.technologies?.map((name) => (
-                <li key={name}>{name}</li>
+              {p.technologies?.map(({ name, icon }) => (
+                <li key={name}>
+                  <Image src={icon} width={24} height={24} alt="" unoptimized />
+                  {name}
+                </li>
               ))}
             </ul>
           </>
@@ -180,7 +187,7 @@ export function Details({
         )}
         {p.repo && (
           <a href={p.repo} target="_blank" rel="noopener noreferrer">
-            GitHub
+            {t.repository}
           </a>
         )}
         {p.url && (
