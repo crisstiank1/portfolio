@@ -1449,55 +1449,26 @@ footer .logo {
   font-size: clamp(21px, 1.7vw, 34px);
   margin-bottom: 16px;
 }
-
 .catalog {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 1180px;
-  margin: 0 auto;
-  background: linear-gradient(110deg, #0b0619e0, #130923b3);
-  border-block: 1px solid #8545b1;
-}
-.catalog > div {
-  display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
-  align-items: center;
-  padding: clamp(16px, 1.45vw, 24px) 2%;
-}
-.catalog > div + div {
-  border-top: 1px solid #492761;
-}
-.catalog h3 {
   display: flex;
-  gap: 0.7em;
-  align-items: center;
-  margin: 0;
-  font-size: clamp(17px, 1.5vw, 25px);
-  line-height: 1.24;
-}
-.catalog h3 svg {
-  color: #cc7aff;
-  flex: none;
-  width: 1.25em;
-  height: 1.25em;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 48px);
 }
 .catalog .tech {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1vw;
+  display: flex;
+  gap: 0.8em;
   margin: 0;
   overflow: visible;
 }
 .catalog .tech li {
   min-width: 0;
-  flex-direction: row;
-  min-height: clamp(64px, 5vw, 86px);
-  gap: 0.8em;
-  background: linear-gradient(125deg, #24113d, #0c0618);
-  font-size: clamp(14px, 1.15vw, 20px);
+  flex: 0 1 clamp(140px, 13vw, 215px);
+  min-height: clamp(100px, 8vw, 142px);
+  background: linear-gradient(135deg, #1c0e32de, #080512);
+  font-size: 1em;
 }
 .catalog img {
-  width: clamp(30px, 2.4vw, 42px);
+  width: clamp(36px, 3.5vw, 60px);
   height: auto;
   aspect-ratio: 1;
 }
@@ -1537,10 +1508,6 @@ footer .logo {
   border-radius: 10px;
 }
 @media (max-width: 960px) {
-  .catalog > div {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
   .story,
   .case-study {
     grid-template-columns: 1fr;
@@ -1567,17 +1534,11 @@ footer .logo {
   .back {
     margin-bottom: 12px;
   }
-  .catalog > div {
-    padding: 16px 0;
-  }
   .catalog .tech {
     gap: 7px;
   }
   .catalog .tech li {
-    flex-direction: column;
-    font-size: clamp(12px, 3.3vw, 14px);
-    min-height: 80px;
-    gap: 6px;
+    font-size: 13px;
   }
   .story img {
     height: 32svh;
