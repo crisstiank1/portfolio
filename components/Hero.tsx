@@ -3,13 +3,7 @@ import { useInView } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import type { Copy } from "../content/messages";
-// Coordenadas del paisaje original, normalizadas a 1050 × 350.
-const orbits = [
-  "M430 122 C442 99 657 119 541 146 Q493 155 428 158 C328 167 359 198 492 200",
-  "M576 135 C577 151 484 150 405 162 C318 175 294 190 393 202",
-  "M441 193 C463 175 627 184 630 202 Q626 212 575 216",
-  "M544 181 C604 179 710 200 603 208",
-];
+import NightCity from "./NightCity";
 export default function Hero({ t }: { t: Copy }) {
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -54,35 +48,7 @@ export default function Hero({ t }: { t: Copy }) {
   return (
     <section ref={hero} id="inicio" className="hero frame">
       <div className="scene" aria-hidden="true">
-        <div className="panorama">
-          <Image src="/sky.webp" alt="" fill preload unoptimized />
-
-          <div className="moon" />
-          <div className="cloud far" />
-          <div className="cloud veil" />
-          <div className="cloud near" />
-          <div className="windows" />
-          <svg
-            className="energy"
-            viewBox="0 0 1050 350"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            {orbits.map((d, i) => (
-              <path
-                key={d}
-                d={d}
-                pathLength="100"
-                style={{
-                  animationDuration: [7, 5, 4, 6][i] + "s",
-                  animationDelay: -(i + 1) * 1.45 + "s",
-                }}
-              />
-            ))}
-          </svg>
-          <div className="beacon" />
-          <div className="reflection" />
-        </div>
+        <NightCity />
         <div className="dust">
           {Array.from({ length: 22 }, (_, i) => (
             <span

@@ -100,10 +100,36 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
     "display",
     isMobile ? "none" : "block",
   );
-  await expect(page.locator(".veil")).toHaveCSS("animation-name", "breeze");
-  const arcs = page.locator(".energy path:visible");
-  await expect(arcs).toHaveCount(isMobile ? 2 : 4);
+  await expect(page.locator(".veil")).toHaveCSS("animation-name", "wind");
+  const arcs = page.locator(".energy .stream:visible");
+  await expect(arcs).toHaveCount(isMobile ? 4 : 8);
   await expect(arcs.first()).toHaveCSS("animation-name", "trace");
+  await expect(page.locator(".orbit").first()).toHaveCSS(
+    "animation-name",
+    "orbit",
+  );
+  await expect(page.locator(".still-city")).toBeHidden();
+  await expect(page.locator(".skyline")).toHaveCSS("mask-image", /city-mask/);
+
+  const layers = page.locator(
+    ".veil, .moon, .orbit:visible, .stream:visible, .windows rect:visible",
+  );
+  const sample = () =>
+    layers.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        return [style.transform, style.strokeDashoffset, style.opacity].join(
+          " ",
+        );
+      }),
+    );
+  const initial = await sample();
+  await expect
+    .poll(async () => {
+      const frame = await sample();
+      return frame.every((style, i) => style !== initial[i]);
+    })
+    .toBe(true);
   const avatar = page.locator(".avatar img");
   const bounds = await avatar.boundingBox();
   const header = await page.locator("header").boundingBox();
@@ -130,8 +156,9 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(ring).toHaveCSS("animation-name", "none");
   await expect(page.locator(".dust")).toBeHidden();
-  await expect(page.locator(".energy")).toBeHidden();
+  await expect(page.locator(".energy").first()).toBeHidden();
   await expect(page.locator(".veil")).toBeHidden();
+  await expect(page.locator(".still-city")).toBeVisible();
   await expect(avatar).toHaveCSS("transform", "none");
 });
 test("full sections share the document and restore the overview", async ({

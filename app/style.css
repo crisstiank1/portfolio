@@ -1085,99 +1085,122 @@ footer .logo {
   inset: 0;
   overflow: hidden;
 }
-.panorama > div,
+.night > div,
 .dust,
 .dust span {
   position: absolute;
 }
 .moon {
-  left: 73.7%;
-  top: 34%;
-  width: 34%;
+  left: 73.75%;
+  top: 41%;
+  height: 72%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    #ffccff42 25%,
-    #b447ff73 52%,
-    transparent 88%
-  );
-  mix-blend-mode: screen;
+  background: url(/sky.webp) 81.25% 14.29% / 416.6667% 138.889% no-repeat;
+  box-shadow:
+    0 0 4px 1px #fff3ff,
+    0 0 20px 4px #df7dff,
+    0 0 70px #982aff;
   transform: translate(-50%, -50%);
-  animation: moonlight 5s ease-in-out infinite alternate;
+  animation: moonlight 26s ease-in-out -12s infinite alternate;
 }
-
-/* Moving sky samples are masked at the edges to exclude buildings and the moon. */
-.cloud {
-  background: url(/sky.webp) 0 0 / 100% 100% no-repeat;
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse, black 26%, transparent 70%);
-  animation: clouds 17s ease-in-out infinite alternate;
-}
-.far {
-  width: 37%;
-  height: 33%;
-  background-size: 333.33% 333.33%;
-  background-position: 7% 48%;
-  left: 28%;
-  top: 12%;
-  animation-delay: -6s;
-}
-.near {
-  width: 38%;
-  height: 27%;
-  background-size: 333.33% 400%;
-  background-position: 4% 48%;
-  top: 40%;
-  left: 3%;
-  animation-duration: 12s;
-  animation-delay: -4s;
-}
-.veil {
-  mix-blend-mode: normal;
-  width: 39%;
-  height: 33%;
-  top: 22%;
-  left: 60%;
-  background-size: 400% 400%;
-  background-position: 3% 49%;
-  animation: breeze 10s ease-in-out -5s infinite alternate;
-}
-.windows {
-  inset: 0;
-  background:
-    radial-gradient(ellipse 1.5% 7% at 33% 76%, #dc86ff, transparent),
-    radial-gradient(ellipse 1% 6% at 41% 69%, #d469ff, transparent),
-    radial-gradient(ellipse 1.8% 9% at 57% 73%, #f59aff, transparent),
-    radial-gradient(ellipse 1.3% 6% at 86% 68%, #d87cff, transparent),
-    radial-gradient(ellipse 1.3% 9% at 96% 63%, #fa9bff, transparent);
-  mask: repeating-linear-gradient(0deg, black 0 2px, transparent 2px 5px);
-  animation: lights 9s ease-in-out infinite;
-}
-
-.panorama .energy {
+.night,
+.city,
+.stars {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  stroke: #ffddff;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  mask-image: linear-gradient(
-    90deg,
-    black 46%,
-    transparent 46.5% 49%,
-    black 49.5%
-  );
 }
-.energy path {
-  stroke-dasharray: 0.45 1.4 9 89.15;
-  filter: drop-shadow(0 0 3px #ef4aff);
+.night {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 35% 62% at 49% 85%, #e59cff, transparent 78%),
+    radial-gradient(ellipse 59% 78% at 76% 72%, #9f37ea, transparent 86%),
+    linear-gradient(#040116, #12052d 48%, #6522aa 77%, #060210);
+}
+.still-city {
+  visibility: hidden;
+}
+.stars {
+  background:
+    radial-gradient(circle, #fed9ff 0.7px, transparent 1.4px) 7px 25px / 151px
+      119px,
+    radial-gradient(circle, #cca6ff 0.6px, transparent 1.2px) 48px 2px / 89px
+      73px;
+  animation: twinkle 7s infinite ease-in-out alternate;
+}
+.cloud {
+  position: absolute;
+  width: 200%;
+  left: 0;
+  background: url(/cloud-bank.svg) 0 0 / 50% 100% repeat-x;
+  mask-image: linear-gradient(transparent, #000 42%, #000 55%, transparent);
+  animation: wind linear infinite;
+}
+.far {
+  height: 47%;
+  top: 10%;
+  animation-duration: 62s;
+  animation-delay: -31s;
+  opacity: 0.46;
+  mix-blend-mode: screen;
+}
+.veil {
+  height: 31%;
+  top: 38%;
+  animation-duration: 46s;
+  animation-delay: -16s;
+  opacity: 0.76;
+}
+.near {
+  height: 37%;
+  top: 51%;
+  animation-duration: 31s;
+  animation-delay: -24s;
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+.skyline {
+  inset: 0;
+  background: url(/sky.webp) center/100% 100%;
+  mask: url(/city-mask.svg) center/100% 100% no-repeat;
+}
+.city {
+  overflow: visible;
+}
+.energy {
+  stroke: #e380ff;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px #e040ff);
+}
+.orbit {
+  animation: orbit ease-in-out infinite alternate;
+}
+.halo {
+  opacity: 0.74;
+}
+.stream {
+  stroke: #fff2ff;
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-dasharray: 0.5 1.5 6 22 1 69;
   animation: trace linear infinite;
 }
-.energy path:nth-child(even) {
+.energy > g:nth-child(even) .stream {
   animation-direction: reverse;
-  stroke: #f9afff;
+  stroke: #ffbaff;
+}
+.windows rect {
+  animation: lights ease-in-out infinite alternate;
+}
+.traffic path {
+  stroke-width: 1.7;
+  stroke-dasharray: 1.4 1 0.35 24 0.5 1 1 70.75;
+  animation: trace 16s linear infinite;
+}
+.traffic path:last-child {
+  animation: trace 22s linear infinite reverse;
 }
 .beacon {
   left: 47.8%;
@@ -1225,74 +1248,6 @@ footer .logo {
   top: 36%;
   animation: flash 14s linear infinite;
 }
-.dust {
-  inset: 0;
-  overflow: hidden;
-}
-.dust span {
-  background: #efacff;
-  box-shadow: 0 0 7px #c648ff;
-  border-radius: 50%;
-  width: 2px;
-  aspect-ratio: 1;
-  animation: float linear infinite;
-}
-.dust span:nth-child(3n) {
-  width: 3px;
-  filter: blur(0.6px);
-}
-.dust span:nth-child(4n) {
-  width: 1px;
-}
-@keyframes float {
-  from {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.7;
-    transform: translate(9px, -18px);
-  }
-  65% {
-    opacity: 0.36;
-    transform: translate(-5px, -43px);
-  }
-  to {
-    opacity: 0;
-    transform: translate(14px, -76px);
-  }
-}
-@keyframes moonlight {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 0.8;
-    transform: translate(-49%, -52%) scale(1.13);
-  }
-}
-@keyframes clouds {
-  from {
-    transform: translate(-47%, 8%) scale(1);
-    opacity: 0.48;
-  }
-  to {
-    transform: translate(52%, -9%) scale(1.18);
-    opacity: 0.92;
-  }
-}
-@keyframes breeze {
-  from {
-    transform: translate(41%, -12%) scaleY(-0.85) rotate(-19deg);
-    opacity: 0.18;
-  }
-  50% {
-    opacity: 0.48;
-  }
-  to {
-    transform: translate(-46%, 18%) scaleY(-1.2) rotate(-24deg);
-    opacity: 0.24;
-  }
-}
 @keyframes lights {
   0%,
   100% {
@@ -1308,6 +1263,44 @@ footer .logo {
     opacity: 0.67;
   }
 }
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes moonlight {
+  from {
+    transform: translate(-46%, -46%);
+    opacity: 0.93;
+  }
+  to {
+    transform: translate(-54%, -51%);
+    opacity: 1;
+  }
+}
+@keyframes orbit {
+  from {
+    transform: translateY(-10px) skewY(-2deg) scale(0.88, 0.83);
+  }
+  to {
+    transform: translateY(10px) skewY(3deg) scale(1.09, 1.16);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.68;
+    transform: translate(6px, 3px);
+  }
+}
+@keyframes wind {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @keyframes beacon {
   0%,
   75%,
@@ -1316,19 +1309,6 @@ footer .logo {
   }
   84% {
     opacity: 1;
-  }
-}
-@keyframes trace {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  12%,
-  85% {
-    opacity: 1;
-  }
-  to {
-    stroke-dashoffset: -100;
   }
 }
 @keyframes water {
@@ -1384,6 +1364,7 @@ footer .logo {
     height: min(96%, 42vw);
     bottom: 1px;
   }
+  .windows rect:nth-child(odd),
   .near,
   .reflection,
   .dust span:nth-child(even) {
@@ -1405,8 +1386,8 @@ footer .logo {
     bottom: 7%;
     font-size: clamp(8px, 2.05vw, 13px);
   }
-  .windows,
-  .energy path:nth-child(n + 3) {
+  .energy > g:nth-child(n + 3),
+  .traffic {
     display: none;
   }
   .dust {
@@ -1426,8 +1407,12 @@ footer .logo {
   .windows,
   .energy,
   .beacon,
-  .moon {
+  .moon,
+  .night {
     display: none;
+  }
+  .still-city {
+    visibility: visible;
   }
   .logo .hud,
   .avatar img,
