@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+import { messages } from "../content/messages";
+import { projects, email, socials, featured } from "../content/data";
+const t = messages.es;
+test.beforeEach(async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+});
+test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  if (isMobile) await page.locator(".menu").click();
+  await page.locator('nav a[href="#skills"]').click();
+  await expect(page).toHaveURL(/#skills$/);
+  await page.getByText(t.cv).click();
+  await expect(page.getByRole("dialog")).toContainText(t.soon);
+  await page.keyboard.press("Escape");
+  await page.locator(".lang").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.reload();
+  await expect(page.locator("dialog")).toBeHidden();
+  await expect(page.locator("meta[name=description]")).toHaveAttribute(
+    "content",
+    messages.en.tag,
+  );
+  await page.getByText(messages.en.more).click();
+  await expect(page.getByRole("dialog")).toContainText(messages.en.growth);
+  await page.getByRole("button", { name: messages.en.close }).click();
+  await expect(page.getByText(messages.en.more)).toBeFocused();
+  expect(errors).toEqual([]);
+});
+test("skills and projects", async ({ page, isMobile }) => {
+  await expect(page.locator("#skills li")).toHaveText(featured);
+  await page.getByText(t.all).click();
+  await expect(page.locator("dialog li")).toHaveCount(10);
+  await page.keyboard.press("Escape");
+  const slider = page.locator(".carousel");
+  await slider.press("ArrowRight");
+  await expect(slider.locator("h3")).toHaveText(projects[1].name);
+  await page.getByLabel(t.prev).click();
+  await expect(slider.locator("h3")).toHaveText(projects[0].name);
+  if (isMobile) {
+    await slider.evaluate((el) => {
+      function swipe(clientX: number) {
+        return new Touch({ identifier: 1, target: el, clientX, clientY: 80 });
+      }
+      el.dispatchEvent(
+        new TouchEvent("touchstart", { bubbles: true, touches: [swipe(260)] }),
+      );
+      el.dispatchEvent(
+        new TouchEvent("touchend", {
+          bubbles: true,
+          changedTouches: [swipe(50)],
+        }),
+      );
+    });
+  } else await page.getByLabel(t.next).click();
+  await page.getByText(t.details).click();
+  await expect(page.getByRole("dialog")).toContainText(projects[1].name);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: projects[0].name }).click();
+  await expect(slider.locator("h3")).toHaveText(projects[0].name);
+});
+test("contact and pending information", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  for (const [name, url] of socials)
+    await expect(
+      page.locator(".social a").filter({ hasText: name }),
+    ).toHaveAttribute("href", url);
+  await expect(page.getByText(t.send)).toHaveAttribute(
+    "href",
+    "mailto:" + email,
+  );
+  await page.getByLabel(t.copy).click();
+  await expect(page.locator("output")).toHaveText(t.copied);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
+  await expect(page.locator(".record h2")).toHaveText([t.pending, t.pending]);
+});
+test("responsive widths", async ({ page }) => {
+  for (const width of [320, 390, 640, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+});
