@@ -14,17 +14,17 @@ npm run dev
 
 Abre http://localhost:3000. El sitio funciona sin credenciales, API, base de datos ni variables de entorno de aplicación.
 
-| Comando | Función |
-| --- | --- |
-| npm run dev | Desarrollo con recarga local |
-| npm run lint | ESLint de Next.js y TypeScript |
-| npm run check | Comprobación de tipos |
-| npm run format | Prettier |
-| npm run build | Compilación optimizada |
-| npm run start | Servidor del build |
-| npx playwright install chromium | Instala el navegador de prueba |
-| npm test | Ejecuta Playwright sobre el build en un servidor propio, puerto 3145 libre |
-| npm audit | Revisa el árbol de dependencias |
+| Comando                         | Función                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| npm run dev                     | Desarrollo con recarga local                                               |
+| npm run lint                    | ESLint de Next.js y TypeScript                                             |
+| npm run check                   | Comprobación de tipos                                                      |
+| npm run format                  | Prettier                                                                   |
+| npm run build                   | Compilación optimizada                                                     |
+| npm run start                   | Servidor del build                                                         |
+| npx playwright install chromium | Instala el navegador de prueba                                             |
+| npm test                        | Ejecuta Playwright sobre el build en un servidor propio, puerto 3145 libre |
+| npm audit                       | Revisa el árbol de dependencias                                            |
 
 ## Arquitectura
 
@@ -36,7 +36,7 @@ Abre http://localhost:3000. El sitio funciona sin credenciales, API, base de dat
 
 ## Edición
 
-Completar las fichas de ambos proyectos con descripción localizada, tecnologías verificadas, galería, estado y enlaces HTTPS. Las ilustraciones actuales representan vistas provisionales. Añadir la trayectoria en education y las credenciales en certificates con earned para distinguir las obtenidas de las que están en preparación. Consultar los tipos de datos antes de añadir entradas. Sustituir los dos archivos de marca app/icon.svg y public/brand.svg juntos.
+Completar las fichas de ambos proyectos con descripción localizada, tecnologías verificadas, galería, estado y enlaces HTTPS. Las ilustraciones actuales representan vistas provisionales. Añadir la trayectoria en education y las credenciales en certificates con earned para distinguir las obtenidas de las que están en preparación. Consultar los tipos de datos antes de añadir entradas. Actualizar los recursos de marca public/cr.webp y public/hud.webp y el favicon app/icon.png juntos.
 
 Guardar el CV definitivo en `public/cv/Cristian-Rueda.pdf` y volver a construir. Hasta entonces, el botón muestra el estado de disponibilidad. El envío abre el cliente de correo del visitante. La copia usa el portapapeles en contexto seguro y ofrece selección manual en caso de bloqueo.
 
@@ -52,11 +52,11 @@ Sin dominio propio. Cuando se apruebe, añadir el dominio y www en Vercel, conse
 
 ## Verificación de la primera versión
 
-ESLint, tipos y build pasaron localmente. Playwright ejecutó ocho pruebas en Chromium en escritorio y móvil. La auditoría de npm indicó cero vulnerabilidades. La medición local con PerformanceObserver en una carga por tamaño del build optimizado dio los siguientes valores. Sin limitación simulada de CPU o red, con un navegador compartido y contextos separados.
+ESLint, tipos y build pasaron localmente. Playwright ejecutó diez pruebas en Chromium en escritorio y móvil. La auditoría de npm indicó cero vulnerabilidades. La medición local con PerformanceObserver en una carga por tamaño del build optimizado dio los siguientes valores. Sin limitación simulada de CPU o red, con un navegador compartido y contextos separados.
 
-| Ventana | LCP | CLS | TTFB |
-| --- | ---: | ---: | ---: |
+| Ventana    |    LCP |    CLS |   TTFB |
+| ---------- | -----: | -----: | -----: |
 | 1440 × 960 | 280 ms | 0,0013 | 109 ms |
-| 390 × 844 | 136 ms | 0,0064 | 13 ms |
+| 390 × 844  | 136 ms | 0,0064 |  13 ms |
 
 Cada carga transfirió unos 839 kB de recursos según Resource Timing. Las cifras dependen de la máquina y la caché. Queda medir con tráfico real e incorporar el CV y la información profesional confirmada antes de autorizar producción.

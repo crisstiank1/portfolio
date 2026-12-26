@@ -83,3 +83,45 @@ test("responsive widths", async ({ page }) => {
     ).toBe(width);
   }
 });
+test("HUD, depth and visibility", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const hero = page.locator(".hero");
+  const ring = page.locator("header .hud");
+  await expect(hero).toHaveClass(/in-view/);
+  await expect(ring).toHaveCSS("animation-play-state", "running");
+  await expect(page.locator("header .logo img:first-child")).toHaveCSS(
+    "transform",
+    "none",
+  );
+  await expect(page.locator(".moon")).toHaveCSS("animation-name", "moonlight");
+  await expect(page.locator(".near")).toHaveCSS(
+    "display",
+    isMobile ? "none" : "block",
+  );
+  const avatar = page.locator(".avatar img");
+  const bounds = await avatar.boundingBox();
+  const header = await page.locator("header").boundingBox();
+  expect(bounds!.y).toBeGreaterThanOrEqual(header!.height);
+  if (!isMobile) {
+    await page.mouse.move(260, 225);
+    await expect
+      .poll(() => hero.evaluate((e) => e.style.getPropertyValue("--depth")))
+      .not.toBe("");
+  }
+  if (!isMobile) await page.setViewportSize({ width: 1280, height: 540 });
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+  );
+  await expect(page.locator(".moon")).toHaveCSS(
+    "animation-play-state",
+    "paused",
+  );
+  await expect(page.locator("footer .hud")).toHaveCSS(
+    "animation-play-state",
+    "running",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(ring).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".dust")).toBeHidden();
+  await expect(avatar).toHaveCSS("transform", "none");
+});

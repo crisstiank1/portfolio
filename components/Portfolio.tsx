@@ -30,7 +30,15 @@ const ids = [
 function Logo() {
   return (
     <a className="logo" href="#inicio" aria-label="Cristian Rueda">
-      <Image src="/brand.svg" alt="" width={64} height={64} />
+      <Image src="/cr.webp" alt="" width={64} height={64} unoptimized />
+      <Image
+        className="hud"
+        src="/hud.webp"
+        alt=""
+        width={64}
+        height={64}
+        unoptimized
+      />
     </a>
   );
 }
