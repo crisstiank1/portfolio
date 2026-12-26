@@ -1,6 +1,14 @@
 import Image from "next/image";
 import { categories, featured } from "../content/data";
 import type { Copy } from "../content/messages";
+import {
+  Server,
+  PanelsTopLeft,
+  Database,
+  Cloud,
+  GitBranch,
+} from "lucide-react";
+const groupIcons = [Server, PanelsTopLeft, Database, Cloud, GitBranch];
 const icons: Record<string, string> = {
   "Spring Boot": "spring",
   "C#": "csharp",
@@ -27,10 +35,16 @@ export function Row({ items = featured }: { items?: string[] }) {
   );
 }
 export function Skills({ t }: { t: Copy }) {
-  return categories.map((items, i) => (
-    <div key={i}>
-      <h3>{t.groups[i]}</h3>
-      <Row items={items} />
-    </div>
-  ));
+  return categories.map((items, i) => {
+    const Icon = groupIcons[i];
+    return (
+      <div key={i}>
+        <h3>
+          {Icon && <Icon aria-hidden="true" />}
+          {t.groups[i]}
+        </h3>
+        <Row items={items} />
+      </div>
+    );
+  });
 }
