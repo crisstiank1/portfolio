@@ -6,16 +6,11 @@
                              0 0 0 0 0
                              0 0 0 0 0
                              1.6 .65 .25 0 -.87" result="density"/>
+      <!-- A seamless opacity field keeps the texture edges aligned while scrolling. -->
       <feComponentTransfer>
-        <feFuncR type="discrete" tableValues=".15"/>
-        <feFuncG type="discrete" tableValues=".038"/>
-        <feFuncB type="discrete" tableValues=".33"/>
-        <feFuncA type="linear" slope="1.8" intercept="-.34"/>
+        <feFuncA type="gamma" amplitude="1.25" exponent="1.35" offset="0"/>
       </feComponentTransfer>
-      <feComposite in="SourceGraphic" in2="density" operator="in" result="fog"/>
-      <feBlend in="fog" mode="screen" result="wisps"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".005 .015" numOctaves="3" seed="12" stitchTiles="stitch"/>
-      <feDisplacementMap in="wisps" scale="54" xChannelSelector="R" yChannelSelector="G"/>
+      <feComposite in="SourceGraphic" operator="in"/>
     </filter>
     <linearGradient id="silver" x2="0" y2="1">
       <stop stop-color="#4b178a"/>

@@ -1,11 +1,33 @@
 import { useId } from "react";
 import Image from "next/image";
 
+// The light winds down the spire in perspective. Each stroke continues
+// behind the skyline or in front of it, according to its depth.
 const rings = [
-  { y: 151, rx: 84, ry: 18, angle: 4, speed: 6 },
-  { y: 200, rx: 171, ry: 27, angle: -4, speed: 10 },
-  { y: 217, rx: 113, ry: 19, angle: 3, speed: 8 },
-  { y: 239, rx: 49, ry: 10, angle: -3, speed: 5 },
+  {
+    rear: "M 534 151 C 449 130 523 123 600 129 S 682 161 594 171",
+    front: "M 595 171 C 481 179 360 198 444 219 Q 462 224 498 227",
+    flare: [656, 154],
+    speed: 6.5,
+  },
+  {
+    rear: "M 481 242 C 278 202 405 190 522 186 S 830 203 681 238 Q 619 252 539 257",
+    front: "M 469 249 C 405 222 696 205 663 237 Q 654 245 609 250",
+    flare: [733.25, 218.42],
+    speed: 9,
+  },
+  {
+    rear: "M 695 225 C 799 192 515 188 506 218 Q 502 224 538 228",
+    front: "M 611 234 C 672 259 364 238 539 270",
+    flare: [507.46, 215.48],
+    speed: 8,
+  },
+  {
+    rear: "M 368 298 C 217 273 412 266 506 254 S 763 206 777 225",
+    front: "M 475 268 C 445 244 576 241 644 261",
+    flare: [340.91, 292.94],
+    speed: 11,
+  },
 ];
 
 // Positions follow the lit façades, and stay attached to the moving city.
@@ -27,42 +49,84 @@ const blocks = [
   [1136, 233, 28],
 ];
 
-// Both halves use the same timeline. Only the front half crosses the building.
-function OrbitLayer({
-  front = false,
-  clip,
-}: {
-  front?: boolean;
-  clip: string;
-}) {
+function OrbitLayer({ front = false }: { front?: boolean }) {
+  const id = useId();
   return (
     <g className="energy">
-      {rings.map(({ y, rx, ry, angle, speed }) => (
-        <g key={y} transform={`translate(574 ${y}) rotate(${angle})`}>
+      <defs>
+        <linearGradient id={id}>
+          <stop stopColor="#e978ff" stopOpacity=".08" />
+          <stop offset=".1" stopColor="#ffbaff" />
+          <stop offset=".42" stopColor="#a52aff" stopOpacity=".56" />
+          <stop offset=".75" stopColor="#f689ff" />
+          <stop offset=".965" stopColor="#fff6ff" />
+          <stop offset="1" stopColor="#ff73ff" stopOpacity=".88" />
+        </linearGradient>
+      </defs>
+      {rings.map((ring, i) => {
+        const curve = front ? ring.front : ring.rear;
+        const [x, y] = ring.flare;
+        return (
           <g
+            key={ring.speed}
             className="orbit"
             style={{
-              animationDuration: speed * 1.6 + "s",
-              animationDelay: -y / 29 + "s",
+              animationDuration: ring.speed * 2 + "s",
+              animationDelay: -i * 3.7 + "s",
             }}
           >
-            <g clipPath={front ? "url(#" + clip + ")" : undefined}>
-              <ellipse rx={rx} ry={ry} pathLength={100} className="halo" />
-              <ellipse
-                rx={rx}
-                ry={ry}
-                pathLength={100}
-                className="stream"
-                style={{ animationDuration: speed + "s" }}
-              />
+            <g stroke={`url(#${id})`}>
+              <path d={curve} className="glow" />
+              <path d={curve} className="bloom" />
+              <path d={curve} className="halo" />
+              <path d={curve} className="filament" transform="translate(2 2)" />
             </g>
+            <path
+              d={curve}
+              className="spray"
+              pathLength={100}
+              transform="translate(-1 -2.3)"
+              style={{ animationDuration: ring.speed * 2 + "s" }}
+            />
+            <path
+              className="ion"
+              d={curve}
+              pathLength={100}
+              style={{ animationDuration: ring.speed * 1.5 + "s" }}
+            />
+            <path
+              d={curve}
+              pathLength={100}
+              className="wake"
+              style={{
+                animationDuration: ring.speed + "s",
+                animationDelay: -(i + 1) * 1.4 + "s",
+              }}
+            />
+            <path
+              d={curve}
+              pathLength={100}
+              className="stream"
+              style={{
+                animationDuration: ring.speed + "s",
+                animationDelay: -(i + 1) * 1.4 + "s",
+              }}
+            />
+            {!front && (
+              <g transform={`translate(${x} ${y})`}>
+                <path
+                  className="spark"
+                  d="M-11 0 Q-.8 -.55 0 -8 Q.55 -.7 11 0 Q.7 .5 0 8 Q-.65 .65 -11 0"
+                  style={{ animationDelay: -i * 1.6 + "s" }}
+                />
+              </g>
+            )}
           </g>
-        </g>
-      ))}
+        );
+      })}
     </g>
   );
 }
-
 export default function NightCity() {
   const id = useId();
   return (
@@ -87,7 +151,7 @@ export default function NightCity() {
           preserveAspectRatio="none"
           fill="none"
         >
-          <OrbitLayer clip={id + "-front"} />
+          <OrbitLayer />
         </svg>
         <div className="skyline" />
         <svg
@@ -97,10 +161,6 @@ export default function NightCity() {
           fill="none"
         >
           <defs>
-            <clipPath id={id + "-front"}>
-              <rect x="-210" y="0" width="420" height="60" />
-            </clipPath>
-
             <pattern
               id={id + "-windows"}
               width="6"
@@ -138,7 +198,7 @@ export default function NightCity() {
               stroke="#cd99ff"
             />
           </g>
-          <OrbitLayer clip={id + "-front"} front />
+          <OrbitLayer front />
         </svg>
         <div className="beacon" />
         <div className="reflection" />

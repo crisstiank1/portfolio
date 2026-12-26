@@ -1169,27 +1169,74 @@ footer .logo {
 .city {
   overflow: visible;
 }
+
 .energy {
-  stroke: #e380ff;
-  stroke-width: 1;
-  filter: drop-shadow(0 0 3px #e040ff);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #eb3bff);
 }
 .orbit {
+  transform-origin: 574px 191px;
   animation: orbit ease-in-out infinite alternate;
 }
-.halo {
-  opacity: 0.74;
+.glow {
+  stroke-width: 11;
+  opacity: 0.08;
 }
-.stream {
-  stroke: #fff2ff;
-  stroke-linecap: round;
-  stroke-width: 2;
-  stroke-dasharray: 0.5 1.5 6 22 1 69;
+.bloom {
+  stroke-width: 4.5;
+  opacity: 0.29;
+}
+.halo {
+  stroke-width: 1.45;
+}
+.filament {
+  stroke-width: 0.55;
+  opacity: 0.48;
+}
+.spray {
+  stroke: #f881ff;
+  stroke-width: 1;
+  stroke-dasharray: 0.08 1 0.14 2.2 0.2 1 0.09 5.29;
+  opacity: 0.84;
   animation: trace linear infinite;
 }
-.energy > g:nth-child(even) .stream {
+.wake {
+  stroke: #ff68ff;
+  stroke-width: 3.2;
+  opacity: 0.52;
+  stroke-dasharray: 4.2 45.9 2.9 47;
+  animation: trace linear infinite;
+}
+.ion {
+  stroke: #ffa4ff;
+  stroke-width: 1.25;
+  stroke-dasharray: 0.2 1.9 0.3 1 0.16 3 0.4 3.04;
+  animation: trace linear infinite reverse;
+}
+.stream {
+  stroke: #fff5ff;
+  stroke-width: 1.85;
+  stroke-dasharray: 0.3 1.2 2.6 46 0.2 2 0.7 47;
+  animation: trace linear infinite;
+}
+.energy > .orbit:nth-of-type(even) :is(.stream, .wake) {
   animation-direction: reverse;
-  stroke: #ffbaff;
+}
+.spark {
+  fill: #fff6ff;
+  animation: scintillate 5.5s ease-in-out infinite;
+}
+@keyframes scintillate {
+  0%,
+  65%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.35);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.85);
+  }
 }
 .windows rect {
   animation: lights ease-in-out infinite alternate;
@@ -1281,10 +1328,10 @@ footer .logo {
 }
 @keyframes orbit {
   from {
-    transform: translateY(-10px) skewY(-2deg) scale(0.88, 0.83);
+    transform: translateY(-7px) skewY(-1.6deg) scaleX(0.95);
   }
   to {
-    transform: translateY(10px) skewY(3deg) scale(1.09, 1.16);
+    transform: translateY(6px) skewY(1.6deg) scaleX(1.07);
   }
 }
 @keyframes twinkle {
@@ -1386,7 +1433,8 @@ footer .logo {
     bottom: 7%;
     font-size: clamp(8px, 2.05vw, 13px);
   }
-  .energy > g:nth-child(n + 3),
+  .spray,
+  .energy > .orbit:nth-of-type(n + 3),
   .traffic {
     display: none;
   }
