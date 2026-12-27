@@ -200,6 +200,10 @@ export const projects: Project[] = [
   },
   {
     name: "FinTrack",
+    status: {
+      es: "Proyecto personal · En producción",
+      en: "Personal project · In production",
+    },
     image: "/fintrack/12-480.webp",
     repoCreatedAt: "2026-09-06T18:10:54Z",
     description: {
