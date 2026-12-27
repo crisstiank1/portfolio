@@ -85,19 +85,37 @@ function RiverScene() {
   return (
     <span className="riverScene" aria-hidden="true">
       <span className="branches" />
-      {Array.from({ length: 11 }, (_, i) => (
-        <i
-          key={i}
-          style={
-            {
-              "--water": (70 + i * 2.7) / 0.972 + "%",
-              top: 70 + i * 2.7 + "%",
-              animationDelay: -i * 0.72 + "s",
-              animationDuration: 3 + (i % 4) + "s",
-            } as React.CSSProperties
-          }
-        />
-      ))}
+
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        <defs>
+          <filter id="waterFlow" colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".014 .18"
+              numOctaves="2"
+              seed="7"
+              result="waves"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="waves"
+              scale="8"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            >
+              <animate
+                attributeName="scale"
+                values="2;12;2"
+                dur="4.8s"
+                repeatCount="indefinite"
+              />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+      <span className="water">
+        <span />
+      </span>
       <span className="petals">
         {Array.from({ length: 10 }, (_, i) => (
           <i

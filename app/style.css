@@ -1666,10 +1666,11 @@ footer .logo {
 .traces {
   fill: none;
   stroke: #ffcbff;
-  stroke-width: 4;
+  stroke-width: 2.7;
   stroke-linecap: round;
-  stroke-dasharray: 0.24 99.76;
-  filter: drop-shadow(0 0 4px #ee42ff);
+  stroke-dasharray: 0.08 99.92;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 5px #ff65ff)
+    drop-shadow(0 0 9px #bf27ff);
 }
 .traces g:last-child {
   stroke-dashoffset: -44;
@@ -1703,7 +1704,7 @@ footer .logo {
   background: radial-gradient(ellipse at 80% 55%, #fe98ff40, transparent 32%);
 }
 .branches,
-.riverScene > i {
+.water span {
   position: absolute;
   inset: 0;
   background: url(/japan.webp) center/100% 100% no-repeat;
@@ -1716,20 +1717,21 @@ footer .logo {
     transparent
   );
 }
-.riverScene > i {
-  left: 43%;
-  right: 10%;
-  bottom: auto;
-  height: 2.8%;
-  background-size: 212.766% 3571.43%;
-  background-position: 81.132% var(--water);
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 24%,
-    black 78%,
-    transparent
+.water,
+.water span {
+  position: absolute;
+  inset: 0;
+}
+.water {
+  mask-image: radial-gradient(
+    ellipse 29% 24% at 66% 91%,
+    black 50%,
+    transparent 100%
   );
+}
+.water span {
+  filter: url(#waterFlow) brightness(1.22);
+  animation: ripple 3.8s ease-in-out infinite alternate;
 }
 .petals i {
   position: absolute;
@@ -1742,6 +1744,28 @@ footer .logo {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .frame:is(.about, .skills)::before {
+    background-image:
+      linear-gradient(
+        105deg,
+        transparent 40%,
+        #b24cff40 49%,
+        #ffdfff55 50%,
+        transparent 60%
+      ),
+      linear-gradient(100deg, #090419ed 8%, #10072188 65%, transparent),
+      url(/circuits.svg);
+    background-size:
+      300% 100%,
+      cover,
+      cover;
+    background-position:
+      100% center,
+      center,
+      center;
+    background-color: #100522;
+    animation: traceLight 7s linear infinite;
+  }
   .traces path {
     animation: travel linear infinite;
   }
@@ -1760,12 +1784,7 @@ footer .logo {
   .contact:before {
     animation: glimmer 3s ease-in-out infinite alternate;
   }
-  .riverScene > i {
-    animation-name: ripple;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    animation-timing-function: ease-in-out;
-  }
+
   .petals i {
     animation-name: petal;
     animation-iteration-count: infinite;
@@ -1803,12 +1822,12 @@ footer .logo {
 }
 @keyframes ripple {
   from {
-    transform: translateX(-2px);
-    filter: brightness(0.94);
+    transform: translateX(-1.6px);
+    opacity: 0.68;
   }
   to {
-    transform: translateX(3px);
-    filter: brightness(1.55);
+    transform: translateX(1.6px);
+    opacity: 1;
   }
 }
 @keyframes petal {
@@ -1823,5 +1842,19 @@ footer .logo {
   }
   to {
     transform: translate(-12vw, 42vh) rotate(450deg);
+  }
+}
+
+@keyframes traceLight {
+  to {
+    background-position:
+      0 center,
+      center,
+      center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water {
+    display: none;
   }
 }
