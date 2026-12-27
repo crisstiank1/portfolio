@@ -1,7 +1,9 @@
 import { ArrowRight, Mail, Mouse, ChevronDown } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import type { Copy } from "../content/messages";
+import NightCity from "./NightCity";
 export default function Hero({ t }: { t: Copy }) {
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -46,16 +48,7 @@ export default function Hero({ t }: { t: Copy }) {
   return (
     <section ref={hero} id="inicio" className="hero frame">
       <div className="scene" aria-hidden="true">
-        <div className="panorama">
-          <Image src="/sky.webp" alt="" fill preload unoptimized />
-
-          <div className="moon" />
-          <div className="cloud far" />
-          <div className="cloud near" />
-          <div className="windows" />
-          <div className="energy" />
-          <div className="reflection" />
-        </div>
+        <NightCity />
         <div className="dust">
           {Array.from({ length: 22 }, (_, i) => (
             <span
@@ -104,11 +97,7 @@ export default function Hero({ t }: { t: Copy }) {
       </div>
       <div className="editor" aria-hidden="true">
         <div>● ● ●</div>
-        <pre>
-          &lt;<span>Code</span>&gt;{"\n    "}&lt;<span>Innovate</span> /&gt;
-          {"\n    "}&lt;<span>Build</span> /&gt;{"\n"}&lt;/<span>Code</span>&gt;
-          <b>▏</b>
-        </pre>
+        <CodeLoop />
       </div>
       <a className="scroll" href="#resumen">
         <Mouse />
@@ -116,5 +105,51 @@ export default function Hero({ t }: { t: Copy }) {
         <ChevronDown />
       </a>
     </section>
+  );
+}
+
+const snippet = "<Code>\n    <Innovate />\n    <Build />\n</Code>";
+
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+function watchMotionPreference(update: () => void) {
+  const media = matchMedia(reducedQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+function CodeLoop() {
+  const ref = useRef<HTMLPreElement>(null);
+  const visible = useInView(ref);
+  const reduced = useSyncExternalStore(
+    watchMotionPreference,
+    () => matchMedia(reducedQuery).matches,
+    () => false,
+  );
+  const [length, setLength] = useState(0);
+  const erasing = useRef(false);
+  useEffect(() => {
+    if (!visible || reduced) return;
+    const delay =
+      length === snippet.length
+        ? 7000
+        : length === 0
+          ? 400
+          : erasing.current
+            ? 43
+            : 75;
+    const timer = setTimeout(() => {
+      if (length === snippet.length) erasing.current = true;
+      if (length === 0) erasing.current = false;
+      setLength(length + (erasing.current ? -1 : 1));
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [length, visible, reduced]);
+  const code = reduced ? snippet : snippet.slice(0, length);
+  return (
+    <pre ref={ref}>
+      {code
+        .split(/([A-Za-z]+)/)
+        .map((part, i) => (i % 2 ? <span key={i}>{part}</span> : part))}
+      <b>▏</b>
+    </pre>
   );
 }

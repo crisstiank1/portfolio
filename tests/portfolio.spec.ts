@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { messages } from "../content/messages";
-import { projects, email, socials, featured } from "../content/data";
+import {
+  projects,
+  email,
+  socials,
+  featured,
+  categories,
+} from "../content/data";
 const t = messages.es;
 test.beforeEach(async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -17,7 +23,7 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
   await page.locator(".lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.getByRole("button", { name: messages.en.back }).click();
   await expect(page.locator(".detail")).toHaveCount(0);
   await expect(page.locator("meta[name=description]")).toHaveAttribute(
@@ -32,8 +38,17 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
 });
 test("skills and projects", async ({ page, isMobile }) => {
   await expect(page.locator("#resumen-skills li")).toHaveText(featured);
+  const icon = page.locator("#resumen-skills button[aria-label]").first();
+  const name = icon.locator("span");
+  await expect(name).toBeHidden();
+  if (isMobile) await icon.tap();
+  else await icon.hover();
+  await expect(name).toBeVisible();
+  await icon.focus();
+  await page.keyboard.press("Escape");
+  await expect(name).toBeHidden();
   await page.getByText(t.all).click();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.keyboard.press("Escape");
   const slider = page.locator(".carousel");
   await slider.press("ArrowRight");
@@ -100,6 +115,44 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
     "display",
     isMobile ? "none" : "block",
   );
+  await expect(page.locator(".veil")).toHaveCSS("animation-name", "wind");
+  const arcs = page.locator(".energy .stream:visible");
+  await expect(page.locator(".energy ellipse")).toHaveCount(0);
+  await expect(page.locator(".energy .wing:visible")).toHaveCount(
+    isMobile ? 8 : 16,
+  );
+  await expect(page.locator(".track-depth").first()).toHaveAttribute(
+    "transform",
+    /translate.+rotate.+scale/,
+  );
+  await expect(arcs).toHaveCount(isMobile ? 4 : 8);
+  await expect(arcs.first()).toHaveCSS("animation-name", "trace");
+  await expect(page.locator(".orbit").first()).toHaveCSS(
+    "animation-name",
+    "orbit",
+  );
+  await expect(page.locator(".still-city")).toBeHidden();
+  await expect(page.locator(".skyline")).toHaveCSS("mask-image", /city-mask/);
+
+  const layers = page.locator(
+    ".veil, .moon, .orbit:visible, .stream:visible, .windows rect:visible",
+  );
+  const sample = () =>
+    layers.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node);
+        return [style.transform, style.strokeDashoffset, style.opacity].join(
+          " ",
+        );
+      }),
+    );
+  const initial = await sample();
+  await expect
+    .poll(async () => {
+      const frame = await sample();
+      return frame.every((style, i) => style !== initial[i]);
+    })
+    .toBe(true);
   const avatar = page.locator(".avatar img");
   const bounds = await avatar.boundingBox();
   const header = await page.locator("header").boundingBox();
@@ -118,6 +171,7 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
     "animation-play-state",
     "paused",
   );
+  await expect(arcs.first()).toHaveCSS("animation-play-state", "paused");
   await expect(page.locator("footer .hud")).toHaveCSS(
     "animation-play-state",
     "running",
@@ -125,12 +179,17 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(ring).toHaveCSS("animation-name", "none");
   await expect(page.locator(".dust")).toBeHidden();
+  await expect(page.locator(".energy").first()).toBeHidden();
+  await expect(page.locator(".veil")).toBeHidden();
+  await expect(page.locator(".still-city")).toBeVisible();
   await expect(avatar).toHaveCSS("transform", "none");
 });
 test("full sections share the document and restore the overview", async ({
   page,
 }) => {
-  const trigger = page.locator("#resumen-skills button");
+  const trigger = page
+    .locator("#resumen-skills")
+    .getByRole("button", { name: t.all });
   await trigger.scrollIntoViewIfNeeded();
   const start = await page.evaluate(() => scrollY);
   await trigger.click();
@@ -144,7 +203,7 @@ test("full sections share the document and restore the overview", async ({
   await expect(trigger).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(start, 0);
   await page.goForward();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.keyboard.press("Escape");
   await expect(trigger).toBeVisible();
   await page.getByText(t.details).click();

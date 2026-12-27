@@ -1,6 +1,13 @@
-import { useRef } from "react";
+import ProjectCover from "./ProjectCover";
+import styles from "./ProjectGallery.module.css";
+import { useState, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { projects } from "../content/data";
 import type { Copy, Language } from "../content/messages";
@@ -47,13 +54,7 @@ export function Carousel({
         initial={{ opacity: 0.5, x: 5 }}
         animate={{ opacity: 1, x: 0 }}
       >
-        <Image
-          unoptimized
-          width={260}
-          height={130}
-          src={item.image}
-          alt={t.preview}
-        />
+        <ProjectCover lang={lang} finance={item.name === "FinTrack"} />
         <div>
           <h3 aria-live="polite">{item.name}</h3>
           <p>{item.description?.[lang] || t.preview}</p>
@@ -80,6 +81,85 @@ export function Carousel({
     </div>
   );
 }
+function Gallery({
+  images,
+  lang,
+}: {
+  images: NonNullable<(typeof projects)[number]["gallery"]>;
+  lang: Language;
+}) {
+  const [current, choose] = useState(0);
+  const shot = images[current];
+  return (
+    <figure className={styles.gallery}>
+      {shot.cover === "fintrack" ? (
+        <div className={styles.screen}>
+          <ProjectCover lang={lang} finance />
+        </div>
+      ) : (
+        <a
+          className={styles.screen}
+          href={typeof shot.src === "string" ? shot.src : shot.src[lang]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {shot.cover ? (
+            <ProjectCover lang={lang} />
+          ) : (
+            <Image
+              src={typeof shot.src === "string" ? shot.src : shot.src[lang]}
+              alt={shot.alt[lang]}
+              unoptimized
+              fill
+            />
+          )}
+        </a>
+      )}
+      <div className={styles.thumbs} data-wrap={images.length > 6 || undefined}>
+        {images.map((photo, i) => (
+          <button
+            key={photo.alt.es}
+            aria-label={photo.alt[lang]}
+            aria-pressed={i === current}
+            onClick={() => choose(i)}
+          >
+            {photo.cover === "fintrack" ? (
+              <ProjectCover finance thumbnail lang={lang} />
+            ) : (
+              <Image
+                src={
+                  typeof photo.thumbnail === "string"
+                    ? photo.thumbnail
+                    : photo.thumbnail[lang]
+                }
+                alt=""
+                unoptimized
+                fill
+              />
+            )}
+          </button>
+        ))}
+      </div>
+      <figcaption aria-live="polite">
+        <span>
+          {current + 1} / {images.length}
+        </span>
+        {shot.caption[lang]}
+      </figcaption>
+    </figure>
+  );
+}
+function revealTechnology(button: HTMLButtonElement) {
+  delete button.dataset.dismissed;
+  const label = button.querySelector("span")!;
+  const center = button.getBoundingClientRect().left + button.offsetWidth / 2;
+  const edge = label.offsetWidth / 2 + 8;
+  const shift = Math.max(
+    edge - center,
+    Math.min(0, innerWidth - edge - center),
+  );
+  button.style.setProperty("--shift", shift + "px");
+}
 export function Details({
   index,
   t,
@@ -94,13 +174,74 @@ export function Details({
     <>
       <div>
         <h2>{p.name}</h2>
-        <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
-        <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
-        <p>{p.status?.[lang] || t.preview}</p>
-
+        {p.overview ? (
+          <>
+            {p.status && <strong>{p.status[lang]}</strong>}
+            {p.repoCreatedAt && (
+              <div className={styles.created}>
+                <CalendarDays aria-hidden="true" />
+                <span>
+                  {t.repoCreated}{" "}
+                  <time dateTime={p.repoCreatedAt}>
+                    {new Intl.DateTimeFormat(lang, {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    }).format(new Date(p.repoCreatedAt))}
+                  </time>
+                </span>
+              </div>
+            )}
+            <p>{p.overview[lang]}</p>
+            <p>{p.role?.[lang]}</p>
+            {p.contributions?.map(({ area, text }) => (
+              <p key={typeof area === "string" ? area : area.es}>
+                <b>{typeof area === "string" ? area : area[lang]}.</b>{" "}
+                {text[lang]}
+              </p>
+            ))}
+            <h3>{t.tech}</h3>
+            <ul className={styles.stack}>
+              {p.technologies?.map(({ name, icon }) => (
+                <li key={name}>
+                  <button
+                    type="button"
+                    aria-label={name}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.stopPropagation();
+                        e.currentTarget.dataset.dismissed = "true";
+                      }
+                    }}
+                    onPointerEnter={(e) => revealTechnology(e.currentTarget)}
+                    onFocus={(e) => revealTechnology(e.currentTarget)}
+                    onClick={(e) => {
+                      e.currentTarget.focus();
+                      revealTechnology(e.currentTarget);
+                    }}
+                  >
+                    <Image
+                      src={icon}
+                      width={24}
+                      height={24}
+                      alt=""
+                      unoptimized
+                    />
+                    <span aria-hidden="true">{name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <p>{p.description?.[lang] || t.description + " · " + t.pending}</p>
+            <p>{p.stack?.join(", ") || t.tech + " · " + t.pending}</p>
+            <p>{p.status?.[lang] || t.preview}</p>
+          </>
+        )}
         {p.repo && (
           <a href={p.repo} target="_blank" rel="noopener noreferrer">
-            GitHub
+            {t.repository}
           </a>
         )}
         {p.url && (
@@ -108,19 +249,23 @@ export function Details({
             {t.visit}
           </a>
         )}
+        {p.upcoming && (
+          <small className={styles.upcoming}>{p.upcoming[lang]}</small>
+        )}
       </div>
-      <div>
-        {(p.gallery || [p.image]).map((src) => (
+      {p.gallery?.length ? (
+        <Gallery key={p.name} images={p.gallery} lang={lang} />
+      ) : (
+        <div>
           <Image
-            key={src}
             width={920}
             height={460}
-            src={src}
+            src={p.image}
             alt={p.name}
             unoptimized
           />
-        ))}
-      </div>
+        </div>
+      )}
     </>
   );
 }

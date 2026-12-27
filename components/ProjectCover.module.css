@@ -1,0 +1,48 @@
+.cover {
+  flex-shrink: 0;
+  aspect-ratio: 520/292;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid #2564bb;
+}
+.line {
+  filter: drop-shadow(0 0 5px #16bfff);
+}
+.near {
+  filter: drop-shadow(0 0 5px #007bff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    animation: scan 3.5s ease-in-out infinite alternate;
+  }
+  .near {
+    animation: flow 7s linear infinite;
+  }
+  .far {
+    animation: flow 14s linear -4s infinite reverse;
+  }
+  .cover[data-visible="false"] g,
+  .cover[data-visible="false"] rect {
+    animation-play-state: paused;
+  }
+}
+@keyframes scan {
+  to {
+    transform: translateX(208px);
+  }
+}
+/* Un ciclo recorre exactamente un período de la onda SVG. */
+@keyframes flow {
+  to {
+    transform: translateX(-400px);
+  }
+}
+
+.cover[data-finance] {
+  outline-color: #953798;
+  color: #f349be;
+  cursor: default;
+}
+.cover[data-finance] :is(.near, .line) {
+  filter: drop-shadow(0 0 5px currentColor);
+}

@@ -50,6 +50,56 @@ function Logo() {
     </a>
   );
 }
+function RiverScene({ filterId }: { filterId: string }) {
+  return (
+    <span className="riverScene" aria-hidden="true">
+      <span className="branches" />
+
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        <defs>
+          <filter id={filterId} colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".014 .18"
+              numOctaves="2"
+              seed="7"
+              result="waves"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="waves"
+              scale="8"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            >
+              <animate
+                attributeName="scale"
+                values="2;12;2"
+                dur="4.8s"
+                repeatCount="indefinite"
+              />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+      <span className="water">
+        <span style={{ filter: "url(#" + filterId + ") brightness(1.22)" }} />
+      </span>
+      <span className="petals">
+        {Array.from({ length: 10 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: 71 + i * 3 + "%",
+              animationDelay: -i * 1.67 + "s",
+              animationDuration: 6 + (i % 4) + "s",
+            }}
+          />
+        ))}
+      </span>
+    </span>
+  );
+}
 export default function Portfolio({
   lang,
   cv,
@@ -305,7 +355,9 @@ export default function Portfolio({
                 }
               />
             </section>
-            <section id="contacto" className="frame contact">
+            <section id="contacto" className="frame contact landscape">
+              <span aria-hidden="true" className="ambience" />
+              <RiverScene filterId="contactWater" />
               {label(3)}
               <h2>{t.talk}</h2>
               <p>{t.question}</p>
@@ -344,6 +396,7 @@ export default function Portfolio({
             </section>
             {[education, certificates].map((list, i) => (
               <section key={i} id={ids[i + 5]} className="frame record">
+                <span aria-hidden="true" className="ambience" />
                 {label(i + 4)}
                 <div className="flex items-center gap-5">
                   {i ? <Award /> : <GraduationCap />}
@@ -456,7 +509,7 @@ export default function Portfolio({
       <footer>
         <Logo />
         <i />
-        Cristian Rueda <span className="ml-auto">© {year}</span>
+        <span>© {year} Cristian Rueda</span>
       </footer>
     </MotionConfig>
   );
