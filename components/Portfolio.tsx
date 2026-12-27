@@ -81,14 +81,14 @@ function CircuitLights() {
     </svg>
   );
 }
-function RiverScene() {
+function RiverScene({ filterId }: { filterId: string }) {
   return (
     <span className="riverScene" aria-hidden="true">
       <span className="branches" />
 
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <defs>
-          <filter id="waterFlow" colorInterpolationFilters="sRGB">
+          <filter id={filterId} colorInterpolationFilters="sRGB">
             <feTurbulence
               type="fractalNoise"
               baseFrequency=".014 .18"
@@ -114,7 +114,7 @@ function RiverScene() {
         </defs>
       </svg>
       <span className="water">
-        <span />
+        <span style={{ filter: "url(#" + filterId + ") brightness(1.22)" }} />
       </span>
       <span className="petals">
         {Array.from({ length: 10 }, (_, i) => (
@@ -372,7 +372,12 @@ export default function Portfolio({
               </button>
               <Row />
             </section>
-            <section id="resumen-proyectos" className="frame projects">
+            <section
+              id="resumen-proyectos"
+              className="frame projects landscape"
+            >
+              <span aria-hidden="true" className="ambience" />
+              <RiverScene filterId="projectWater" />
               {label(2)}
               <h2>{t.work}</h2>
               <Carousel
@@ -388,9 +393,9 @@ export default function Portfolio({
                 }
               />
             </section>
-            <section id="contacto" className="frame contact">
+            <section id="contacto" className="frame contact landscape">
               <span aria-hidden="true" className="ambience" />
-              <RiverScene />
+              <RiverScene filterId="contactWater" />
               {label(3)}
               <h2>{t.talk}</h2>
               <p>{t.question}</p>

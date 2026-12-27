@@ -431,12 +431,7 @@ strong {
 img[src="/github.svg"] {
   filter: brightness(0) invert(1);
 }
-.projects {
-  --art:
-    linear-gradient(#6d31b01c 1px, transparent 1px) 0 0/27px 27px,
-    linear-gradient(90deg, #6d31b01c 1px, transparent 1px) 0 0/27px 27px,
-    radial-gradient(ellipse at bottom, #220e42, #080314);
-}
+
 .carousel,
 .slide,
 .dots,
@@ -499,11 +494,7 @@ h3 {
 .dots [aria-pressed="true"]:before {
   background: #e157ff;
 }
-.contact {
-  --art:
-    linear-gradient(90deg, #080413f7, #0f01268c 45%, transparent 84%),
-    url(/japan.webp) center/100% 100%;
-}
+
 .contact p {
   width: 45%;
   margin: 1em 0 1.5em;
@@ -786,11 +777,7 @@ footer .logo {
     scroll-snap-align: start;
     font-size: 13px;
   }
-  .contact {
-    --art:
-      linear-gradient(105deg, #070313f2 15%, transparent 95%),
-      url(/japan.webp) 76% center/cover;
-  }
+
   .contact p {
     width: 62%;
   }
@@ -985,11 +972,7 @@ footer .logo {
     font-size: 11px !important;
   }
 }
-.contact {
-  --art:
-    linear-gradient(90deg, #080413f7, #0f01267c 40%, transparent 84%),
-    url(/japan.webp) right 68% / 100% 130% no-repeat;
-}
+
 @media (min-width: 961px) {
   .about p {
     width: 59%;
@@ -1018,11 +1001,7 @@ footer .logo {
   .tech li {
     min-width: 0;
   }
-  .contact {
-    --art:
-      linear-gradient(100deg, #070313fa 6%, #10001955 53%, transparent),
-      url(/japan.webp) 74% center/cover;
-  }
+
   .social {
     margin-top: 38px;
   }
@@ -1675,7 +1654,7 @@ footer .logo {
 .traces g:last-child {
   stroke-dashoffset: -44;
 }
-.contact {
+.landscape {
   --art:
     linear-gradient(90deg, #080413f7, #10052380 46%, transparent 85%),
     url(/japan.webp) center/100% 100% no-repeat;
@@ -1693,10 +1672,10 @@ footer .logo {
   inset: 26% -40% -27% 0;
   opacity: 0.24;
 }
-.contact .ambience::before {
+.landscape .ambience::before {
   bottom: 50%;
 }
-.contact .ambience::after {
+.landscape .ambience::after {
   top: 25%;
   bottom: 30%;
 }
@@ -1730,7 +1709,6 @@ footer .logo {
   );
 }
 .water span {
-  filter: url(#waterFlow) brightness(1.22);
   animation: ripple 3.8s ease-in-out infinite alternate;
 }
 .petals i {
@@ -1778,10 +1756,10 @@ footer .logo {
   .record .ambience {
     animation: glimmer 4s ease-in-out infinite alternate;
   }
-  .contact .branches {
+  .landscape .branches {
     animation: sway 4s ease-in-out infinite alternate;
   }
-  .contact:before {
+  .landscape:before {
     animation: glimmer 3s ease-in-out infinite alternate;
   }
 
