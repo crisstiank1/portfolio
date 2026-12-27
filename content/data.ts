@@ -5,12 +5,12 @@ export const socials = [
 ];
 export const categories = [
   ["Java", "Spring Boot", "C#", ".NET", "Kotlin"],
-  ["HTML", "CSS", "JavaScript", "Vue.js", "Bootstrap", "Tailwind CSS"],
+  ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Bootstrap", "Tailwind CSS"],
   ["SQL", "PostgreSQL", "MySQL"],
   ["AWS", "Docker", "Ubuntu"],
   ["Git", "GitHub"],
   ["Postman", "Figma", "VS Code"],
-  ["Unity"],
+  ["Unity", "Roblox Studio"],
 ];
 export const featured = [
   "Java",

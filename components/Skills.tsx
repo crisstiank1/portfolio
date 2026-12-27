@@ -18,6 +18,8 @@ const icons: Record<string, string> = {
   Git: "skills/git",
   MySQL: "skills/mysql",
   "VS Code": "skills/vscode",
+  React: "fintrack/react",
+  "Roblox Studio": "skills/robloxstudio",
   Unity: "skills/unity",
   Ubuntu: "skills/ubuntu",
 };
