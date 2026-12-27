@@ -15,7 +15,7 @@ export const messages = {
       "Formación y experiencia",
       "Certificaciones",
     ],
-    about: "Un apasionado de la tecnología",
+    about: "Introducción",
     short:
       "Desarrollador Full Stack con experiencia laboral y en proyectos personales. Mi enfoque actual es la nube, DevOps y la arquitectura de soluciones.",
     bio: "Soy Cristian Rueda, desarrollador Full Stack con experiencia laboral y en proyectos personales. Me apasiona construir soluciones tecnológicas funcionales, explorar nuevas herramientas y mejorar continuamente mis habilidades.",
@@ -72,7 +72,7 @@ export const messages = {
       "Education and experience",
       "Certifications",
     ],
-    about: "A passion for technology",
+    about: "Introduction",
     short:
       "Full Stack developer with professional experience and personal projects. My current focus is cloud computing, DevOps and solutions architecture.",
     bio: "I’m Cristian Rueda, a Full Stack developer with professional experience and personal projects. I enjoy building practical solutions, exploring new tools and continuously improving my skills.",
