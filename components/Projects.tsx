@@ -1,4 +1,4 @@
-import DocuCloudCover from "./DocuCloudCover";
+import ProjectCover from "./ProjectCover";
 import styles from "./ProjectGallery.module.css";
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -54,20 +54,7 @@ export function Carousel({
         initial={{ opacity: 0.5, x: 5 }}
         animate={{ opacity: 1, x: 0 }}
       >
-        {item.name === "DocuCloud" ? (
-          <DocuCloudCover lang={lang} />
-        ) : (
-          <Image
-            unoptimized
-            style={item.coverAlt ? { height: "auto" } : undefined}
-            width={item.coverAlt ? 480 : 260}
-            height={item.coverAlt ? 270 : item.gallery ? 146 : 130}
-            src={item.image}
-            alt={
-              item.coverAlt?.[lang] ?? item.gallery?.[0].alt[lang] ?? t.preview
-            }
-          />
-        )}
+        <ProjectCover lang={lang} finance={item.name === "FinTrack"} />
         <div>
           <h3 aria-live="polite">{item.name}</h3>
           <p>{item.description?.[lang] || t.preview}</p>
@@ -105,23 +92,29 @@ function Gallery({
   const shot = images[current];
   return (
     <figure className={styles.gallery}>
-      <a
-        className={styles.screen}
-        href={typeof shot.src === "string" ? shot.src : shot.src[lang]}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {shot.cover ? (
-          <DocuCloudCover lang={lang} />
-        ) : (
-          <Image
-            src={typeof shot.src === "string" ? shot.src : shot.src[lang]}
-            alt={shot.alt[lang]}
-            unoptimized
-            fill
-          />
-        )}
-      </a>
+      {shot.cover === "fintrack" ? (
+        <div className={styles.screen}>
+          <ProjectCover lang={lang} finance />
+        </div>
+      ) : (
+        <a
+          className={styles.screen}
+          href={typeof shot.src === "string" ? shot.src : shot.src[lang]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {shot.cover ? (
+            <ProjectCover lang={lang} />
+          ) : (
+            <Image
+              src={typeof shot.src === "string" ? shot.src : shot.src[lang]}
+              alt={shot.alt[lang]}
+              unoptimized
+              fill
+            />
+          )}
+        </a>
+      )}
       <div className={styles.thumbs} data-wrap={images.length > 6 || undefined}>
         {images.map((photo, i) => (
           <button
@@ -130,16 +123,20 @@ function Gallery({
             aria-pressed={i === current}
             onClick={() => choose(i)}
           >
-            <Image
-              src={
-                typeof photo.thumbnail === "string"
-                  ? photo.thumbnail
-                  : photo.thumbnail[lang]
-              }
-              alt=""
-              unoptimized
-              fill
-            />
+            {photo.cover === "fintrack" ? (
+              <ProjectCover finance thumbnail lang={lang} />
+            ) : (
+              <Image
+                src={
+                  typeof photo.thumbnail === "string"
+                    ? photo.thumbnail
+                    : photo.thumbnail[lang]
+                }
+                alt=""
+                unoptimized
+                fill
+              />
+            )}
           </button>
         ))}
       </div>

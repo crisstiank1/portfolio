@@ -22,21 +22,24 @@ export type Local = { es: string; en: string };
 type Project = {
   name: string;
   image: string;
-  coverAlt?: Local;
+
   upcoming?: Local;
   description?: Local;
   stack?: string[];
   url?: string;
   repo?: string;
   repoCreatedAt?: string;
-  gallery?: {
-    src: string | Local;
-    thumbnail: string | Local;
-    cover?: boolean;
-    height: number;
-    alt: Local;
-    caption: Local;
-  }[];
+  gallery?: (
+    | { cover: "fintrack"; alt: Local; caption: Local }
+    | {
+        src: string | Local;
+        thumbnail: string | Local;
+        cover?: true;
+        height: number;
+        alt: Local;
+        caption: Local;
+      }
+  )[];
   role?: Local;
   overview?: Local;
   contributions?: { area: string | Local; text: Local }[];
@@ -198,18 +201,15 @@ export const projects: Project[] = [
   {
     name: "FinTrack",
     image: "/fintrack/12-480.webp",
-    coverAlt: {
-      es: "Panel principal de FinTrack en modo oscuro",
-      en: "FinTrack dashboard in dark mode",
-    },
+    repoCreatedAt: "2026-09-06T18:10:54Z",
     description: {
       es: "Registra ingresos y gastos, controla tus presupuestos y planifica el mes en varias monedas.",
       en: "Track income and expenses, manage budgets and plan your month across currencies.",
     },
     stack: ["React 19", "TypeScript", "Supabase"],
     status: {
-      es: "Proyecto propio · Full stack · En producción",
-      en: "Personal project · Full stack · In production",
+      es: "Aplicación web de finanzas personales · Full stack",
+      en: "Personal finance web app · Full stack",
     },
     overview: {
       es: "Llevar las finanzas en hojas de cálculo toma tiempo y puede dar lugar a errores. Desarrollé FinTrack para reunir cuentas, movimientos, presupuestos y el plan mensual en un solo lugar.",
@@ -259,6 +259,11 @@ export const projects: Project[] = [
     url: "https://fintrack.win",
     repo: "https://github.com/crisstiank1/FinTrack",
     gallery: [
+      {
+        cover: "fintrack",
+        alt: { es: "Presentación de FinTrack", en: "FinTrack introduction" },
+        caption: { es: "Finanzas personales", en: "Personal finance" },
+      },
       {
         src: "/fintrack/02-1600.webp",
         thumbnail: "/fintrack/02-480.webp",

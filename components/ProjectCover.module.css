@@ -37,3 +37,12 @@
     transform: translateX(-400px);
   }
 }
+
+.cover[data-finance] {
+  outline-color: #953798;
+  color: #f349be;
+  cursor: default;
+}
+.cover[data-finance] :is(.near, .line) {
+  filter: drop-shadow(0 0 5px currentColor);
+}
