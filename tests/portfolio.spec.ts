@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { messages } from "../content/messages";
-import { projects, email, socials, featured } from "../content/data";
+import { projects, email, socials, featured, categories } from "../content/data";
 const t = messages.es;
 test.beforeEach(async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -17,7 +17,7 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
   await page.locator(".lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.getByRole("button", { name: messages.en.back }).click();
   await expect(page.locator(".detail")).toHaveCount(0);
   await expect(page.locator("meta[name=description]")).toHaveAttribute(
@@ -33,7 +33,7 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
 test("skills and projects", async ({ page, isMobile }) => {
   await expect(page.locator("#resumen-skills li")).toHaveText(featured);
   await page.getByText(t.all).click();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.keyboard.press("Escape");
   const slider = page.locator(".carousel");
   await slider.press("ArrowRight");
@@ -186,7 +186,7 @@ test("full sections share the document and restore the overview", async ({
   await expect(trigger).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(start, 0);
   await page.goForward();
-  await expect(page.locator(".detail li")).toHaveCount(10);
+  await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.keyboard.press("Escape");
   await expect(trigger).toBeVisible();
   await page.getByText(t.details).click();

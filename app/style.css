@@ -1525,14 +1525,18 @@ footer .logo {
   gap: clamp(28px, 3vw, 48px);
 }
 .catalog .tech {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, clamp(134px, 13vw, 215px)), 1fr)
+  );
   gap: 0.8em;
   margin: 0;
   overflow: visible;
 }
 .catalog .tech li {
   min-width: 0;
-  flex: 0 1 clamp(140px, 13vw, 215px);
+
   min-height: clamp(100px, 8vw, 142px);
   background: linear-gradient(135deg, #1c0e32de, #080512);
   font-size: 1em;
@@ -1605,6 +1609,7 @@ footer .logo {
     margin-bottom: 12px;
   }
   .catalog .tech {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 7px;
   }
   .catalog .tech li {

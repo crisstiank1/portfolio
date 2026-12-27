@@ -4,11 +4,13 @@ export const socials = [
   ["LinkedIn", "https://linkedin.com/in/cristianruedav"],
 ];
 export const categories = [
-  ["Java", "Spring Boot", "C#"],
-  ["Vue.js", "JavaScript"],
-  ["SQL", "PostgreSQL"],
-  ["AWS", "Docker"],
-  ["GitHub"],
+  ["Java", "Spring Boot", "C#", ".NET", "Kotlin"],
+  ["HTML", "CSS", "JavaScript", "Vue.js", "Bootstrap", "Tailwind CSS"],
+  ["SQL", "PostgreSQL", "MySQL"],
+  ["AWS", "Docker", "Ubuntu"],
+  ["Git", "GitHub"],
+  ["Postman", "Figma", "VS Code"],
+  ["Unity"],
 ];
 export const featured = [
   "Java",

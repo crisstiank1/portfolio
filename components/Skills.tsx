@@ -7,6 +7,19 @@ const icons: Record<string, string> = {
   SQL: "azuresqldatabase",
   "Vue.js": "vuejs",
   AWS: "amazonwebservices",
+  ".NET": "skills/dotnetcore",
+  Kotlin: "skills/kotlin",
+  HTML: "skills/html5",
+  CSS: "skills/css3",
+  Bootstrap: "skills/bootstrap",
+  "Tailwind CSS": "docucloud/tailwindcss",
+  Postman: "skills/postman",
+  Figma: "skills/figma",
+  Git: "skills/git",
+  MySQL: "skills/mysql",
+  "VS Code": "skills/vscode",
+  Unity: "skills/unity",
+  Ubuntu: "skills/ubuntu",
 };
 export function Row({ items = featured }: { items?: string[] }) {
   return (
