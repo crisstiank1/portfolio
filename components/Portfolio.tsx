@@ -50,6 +50,69 @@ function Logo() {
     </a>
   );
 }
+function CircuitLights() {
+  return (
+    <svg
+      className="ambience traces"
+      aria-hidden="true"
+      viewBox="0 0 680 210"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      {[0, 180].map((angle) => (
+        <g key={angle} transform={`rotate(${angle} 340 105)`}>
+          {[
+            "M0 1h230l21 21h102l17-17h230l27 27h53",
+            "M45 8h162l35 35h124l29-29h168l57 57h60",
+            "M102 27h98l33 33h152l34-34h85l52 52h124",
+            "M0 40h95l56 56h529",
+          ].map((d, i) => (
+            <path
+              key={d}
+              d={d}
+              pathLength="100"
+              style={{
+                animationDelay: -(i * 2.7 + angle / 60) + "s",
+                animationDuration: 8 + i + "s",
+              }}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+function RiverScene() {
+  return (
+    <span className="riverScene" aria-hidden="true">
+      <span className="branches" />
+      {Array.from({ length: 11 }, (_, i) => (
+        <i
+          key={i}
+          style={
+            {
+              "--water": (70 + i * 2.7) / 0.972 + "%",
+              top: 70 + i * 2.7 + "%",
+              animationDelay: -i * 0.72 + "s",
+              animationDuration: 3 + (i % 4) + "s",
+            } as React.CSSProperties
+          }
+        />
+      ))}
+      <span className="petals">
+        {Array.from({ length: 10 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: 71 + i * 3 + "%",
+              animationDelay: -i * 1.67 + "s",
+              animationDuration: 6 + (i % 4) + "s",
+            }}
+          />
+        ))}
+      </span>
+    </span>
+  );
+}
 export default function Portfolio({
   lang,
   cv,
@@ -266,7 +329,7 @@ export default function Portfolio({
           <Hero t={t} />
           <div id="resumen" className="cards">
             <section className="frame about" id="resumen-sobre">
-              <span aria-hidden="true" className="ambience" />
+              <CircuitLights />
               {label(0)}
               <h2>{t.about}</h2>
               <p>{t.short}</p>
@@ -279,7 +342,7 @@ export default function Portfolio({
               </button>
             </section>
             <section className="frame skills" id="resumen-skills">
-              <span aria-hidden="true" className="ambience" />
+              <CircuitLights />
               {label(1)}
               <h2>{t.stack}</h2>
               <button
@@ -309,12 +372,7 @@ export default function Portfolio({
             </section>
             <section id="contacto" className="frame contact">
               <span aria-hidden="true" className="ambience" />
-              <span className="petals" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
+              <RiverScene />
               {label(3)}
               <h2>{t.talk}</h2>
               <p>{t.question}</p>

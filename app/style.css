@@ -1653,158 +1653,175 @@ footer .logo {
     url(/circuits.svg) center/cover, #100522;
 }
 .ambience,
-.ambience::before,
-.ambience::after {
+.riverScene {
   position: absolute;
   inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  z-index: -1;
   pointer-events: none;
+  overflow: hidden;
   clip-path: inherit;
 }
-.ambience {
-  z-index: -1;
-  overflow: hidden;
+.traces {
+  fill: none;
+  stroke: #ffcbff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.24 99.76;
+  filter: drop-shadow(0 0 4px #ee42ff);
 }
-.ambience::before,
-.ambience::after {
+.traces g:last-child {
+  stroke-dashoffset: -44;
+}
+.contact {
+  --art:
+    linear-gradient(90deg, #080413f7, #10052380 46%, transparent 85%),
+    url(/japan.webp) center/100% 100% no-repeat;
+}
+.ambience:not(.traces)::before,
+.ambience:not(.traces)::after {
   content: "";
+  position: absolute;
+  inset: 0 -40% 0 0;
+  background: url(/cloud-bank.svg) center/75% 100% repeat-x;
+  mask-image: linear-gradient(90deg, transparent 20%, black 50%);
+  opacity: 0.39;
 }
-:is(.about, .skills) .ambience::before {
-  mask: url(/circuits.svg) center/cover;
-  background: linear-gradient(
-      110deg,
-      transparent 40%,
-      #ae4eff 48%,
-      white 50%,
-      #f097ff 51%,
-      transparent 60%
-    )
-    100% center/300% 100%;
+.ambience:not(.traces)::after {
+  inset: 26% -40% -27% 0;
+  opacity: 0.24;
 }
-:is(.about, .skills) .ambience::after {
-  background: radial-gradient(ellipse at 76% 46%, #9a34ff4a, transparent 41%);
-}
-:is(.record, .contact) .ambience::before {
-  inset: 0 -25%;
-  background: url(/cloud-bank.svg) center/70% 100% repeat-x;
-  opacity: 0.14;
-  mask-image: linear-gradient(90deg, transparent 30%, black 72%);
-}
-.record .ambience::after {
-  background: radial-gradient(ellipse at 75% 70%, #c480ff32, transparent 31%);
+.contact .ambience::before {
+  bottom: 50%;
 }
 .contact .ambience::after {
-  inset: 0;
-  background: inherit;
-  background: var(--art);
-  mask-image: radial-gradient(
-    ellipse 32% 42% at 100% 0%,
-    black 58%,
-    transparent
-  );
-  transform-origin: 100% 0;
+  top: 25%;
+  bottom: 30%;
 }
-.contact:before {
-  filter: brightness(1);
+.record .ambience {
+  background: radial-gradient(ellipse at 80% 55%, #fe98ff40, transparent 32%);
 }
-.contact .ambience {
-  background: radial-gradient(ellipse at 72% 65%, #ed70ff26, transparent 30%);
-}
-.contact .petals {
+.branches,
+.riverScene > i {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
+  background: url(/japan.webp) center/100% 100% no-repeat;
+}
+.branches {
+  transform-origin: 100% 0;
+  mask-image: radial-gradient(
+    ellipse 37% 42% at 100% 0%,
+    black 65%,
+    transparent
+  );
+}
+.riverScene > i {
+  left: 43%;
+  right: 10%;
+  bottom: auto;
+  height: 2.8%;
+  background-size: 212.766% 3571.43%;
+  background-position: 81.132% var(--water);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 24%,
+    black 78%,
+    transparent
+  );
 }
 .petals i {
   position: absolute;
   top: -10px;
-  left: 88%;
   width: 7px;
   height: 4px;
   border-radius: 90% 10%;
-  background: #ffaceb;
+  background: #ffadef;
+  box-shadow: 0 0 4px #f458ef;
   opacity: 0;
 }
-.petals i:nth-child(2) {
-  left: 76%;
-  animation-delay: -3s;
-}
-.petals i:nth-child(3) {
-  left: 98%;
-  animation-delay: -5s;
-}
-.petals i:nth-child(4) {
-  left: 83%;
-  animation-delay: -7s;
-}
 @media (prefers-reduced-motion: no-preference) {
-  :is(.about, .skills) .ambience::before {
-    animation: signal 6s linear infinite;
+  .traces path {
+    animation: travel linear infinite;
   }
-  :is(.about, .skills, .record) .ambience::after {
-    animation: halo 5s ease-in-out infinite alternate;
+  .ambience:not(.traces)::before {
+    animation: drift 14s ease-in-out infinite alternate;
   }
-  .record .ambience::before {
-    animation: mist 33s ease-in-out infinite alternate;
-    opacity: 0.08;
+  .ambience:not(.traces)::after {
+    animation: drift 21s ease-in-out -9s infinite alternate-reverse;
   }
-  .contact .ambience::before {
-    animation: mist 19s ease-in-out infinite alternate;
+  .record .ambience {
+    animation: glimmer 4s ease-in-out infinite alternate;
   }
-  .contact .ambience::after {
-    animation: breeze 5s ease-in-out infinite alternate;
+  .contact .branches {
+    animation: sway 4s ease-in-out infinite alternate;
   }
   .contact:before {
-    animation: lantern 6s ease-in-out infinite alternate;
+    animation: glimmer 3s ease-in-out infinite alternate;
+  }
+  .riverScene > i {
+    animation-name: ripple;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
   }
   .petals i {
-    animation-name: blossom;
-    animation-duration: 9s;
+    animation-name: petal;
     animation-iteration-count: infinite;
     animation-timing-function: linear;
   }
 }
-@keyframes signal {
+@keyframes travel {
   to {
-    background-position: 0 center;
+    stroke-dashoffset: -100;
   }
 }
-@keyframes halo {
-  to {
-    opacity: 0.25;
-  }
-}
-@keyframes mist {
+@keyframes drift {
   from {
-    transform: translateX(-12%);
+    transform: translateX(-24%);
   }
   to {
-    transform: translateX(12%);
+    transform: translateX(0);
   }
 }
-@keyframes breeze {
+@keyframes glimmer {
+  from {
+    filter: brightness(0.93);
+  }
   to {
-    transform: rotate(-1deg) scale(1.012);
+    filter: brightness(1.25);
   }
 }
-@keyframes lantern {
+@keyframes sway {
+  from {
+    transform: scale(1.01);
+  }
   to {
-    filter: brightness(1.16);
+    transform: scale(1.045) rotate(-1.4deg);
   }
 }
-@keyframes blossom {
-  12% {
-    opacity: 0.85;
-  }
-  50% {
-    transform: translate(-6vw, 12vh) rotate(190deg);
-  }
-  85% {
-    opacity: 0.55;
+@keyframes ripple {
+  from {
+    transform: translateX(-2px);
+    filter: brightness(0.94);
   }
   to {
-    transform: translate(-9vw, 45vh) rotate(420deg);
-    opacity: 0;
+    transform: translateX(3px);
+    filter: brightness(1.55);
+  }
+}
+@keyframes petal {
+  10% {
+    opacity: 0.95;
+  }
+  45% {
+    transform: translate(-7vw, 10vh) rotate(180deg);
+  }
+  80% {
+    opacity: 0.75;
+  }
+  to {
+    transform: translate(-12vw, 42vh) rotate(450deg);
   }
 }
