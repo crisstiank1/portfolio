@@ -50,48 +50,6 @@ function Logo() {
     </a>
   );
 }
-function CircuitLights() {
-  return (
-    <svg
-      className="ambience traces"
-      aria-hidden="true"
-      viewBox="0 0 680 210"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      {[0, 180].map((angle) => (
-        <g key={angle} transform={`rotate(${angle} 340 105)`}>
-          {[
-            "M0 1h230l21 21h102l17-17h230l27 27h53",
-            "M45 8h162l35 35h124l29-29h168l57 57h60",
-            "M102 27h98l33 33h152l34-34h85l52 52h124",
-            "M0 40h95l56 56h529",
-          ].map((d, i) => (
-            <g
-              key={d}
-              style={{
-                animationDelay: -(i * 2.7 + angle / 60) + "s",
-                animationDuration: 8 + i + "s",
-              }}
-            >
-              {[6, 3, 1, 0.06].map((length) => (
-                <path
-                  key={length}
-                  d={d}
-                  pathLength="100"
-                  strokeDasharray={length + " " + (100 - length)}
-                  style={
-                    { "--tail": length - 0.06 + "px" } as React.CSSProperties
-                  }
-                  strokeDashoffset="0"
-                />
-              ))}
-            </g>
-          ))}
-        </g>
-      ))}
-    </svg>
-  );
-}
 function RiverScene({ filterId }: { filterId: string }) {
   return (
     <span className="riverScene" aria-hidden="true">
@@ -358,7 +316,6 @@ export default function Portfolio({
           <Hero t={t} />
           <div id="resumen" className="cards">
             <section className="frame about" id="resumen-sobre">
-              <CircuitLights />
               {label(0)}
               <h2>{t.about}</h2>
               <p>{t.short}</p>
@@ -371,7 +328,6 @@ export default function Portfolio({
               </button>
             </section>
             <section className="frame skills" id="resumen-skills">
-              <CircuitLights />
               {label(1)}
               <h2>{t.stack}</h2>
               <button
@@ -554,9 +510,6 @@ export default function Portfolio({
         <Logo />
         <i />
         <span>© {year} Cristian Rueda</span>
-        <a className="to-top" href="#inicio">
-          {t.top} <span aria-hidden="true">↑</span>
-        </a>
       </footer>
     </MotionConfig>
   );
