@@ -15,12 +15,12 @@ export const messages = {
       "Formación",
       "Certificaciones",
     ],
-    about: "Un apasionado de la tecnología",
+    about: "Cómo trabajo",
     short:
-      "Desarrollador Full Stack con experiencia laboral y en proyectos personales. Mi enfoque actual es la nube, DevOps y la arquitectura de soluciones.",
-    bio: "Soy Cristian Rueda, desarrollador Full Stack con experiencia laboral y en proyectos personales. Me apasiona construir soluciones tecnológicas funcionales, explorar nuevas herramientas y mejorar continuamente mis habilidades.",
+      "Desarrollo aplicaciones web, desde la primera pantalla hasta la base de datos. En mis proyectos me gusta partir de una tarea cotidiana y buscar cómo simplificarla.",
+    bio: "Soy Cristian Rueda, desarrollador de software. Me gusta empezar con una pregunta: ¿qué tarea le cuesta tiempo a quien va a usar la aplicación? En FinTrack, por ejemplo, diseñé una forma de revisar los movimientos antes de registrarlos para evitar duplicados.",
     growth:
-      "Actualmente, estoy orientando mi crecimiento profesional hacia Cloud Computing, DevOps y arquitectura de soluciones.",
+      "En DocuCloud trabajé en equipo. Lideré el proyecto y diseñé la arquitectura del backend. Hoy estoy profundizando en arquitectura de soluciones, servicios en la nube y DevOps.",
     more: "Conoce más sobre mí",
     stack: "Mi stack tecnológico",
     all: "Ver más",
@@ -70,12 +70,12 @@ export const messages = {
       "Education",
       "Certifications",
     ],
-    about: "A passion for technology",
+    about: "How I work",
     short:
-      "Full Stack developer with professional experience and personal projects. My current focus is cloud computing, DevOps and solutions architecture.",
-    bio: "I’m Cristian Rueda, a Full Stack developer with professional experience and personal projects. I enjoy building practical solutions, exploring new tools and continuously improving my skills.",
+      "I build web apps from the first screen to the database. I like to start with an everyday task and find ways to simplify it.",
+    bio: "I’m Cristian Rueda, a software developer. I like to start with a question: what takes up the user’s time? In FinTrack, for example, I designed a way to review transactions before recording them to avoid duplicates.",
     growth:
-      "I’m currently focusing my professional development on cloud computing, DevOps and solutions architecture.",
+      "I worked with a team on DocuCloud, leading the project and designing the backend architecture. I’m now exploring solutions architecture, cloud services and DevOps in more depth.",
     more: "More about me",
     stack: "My tech stack",
     all: "View more",

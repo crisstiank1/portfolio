@@ -266,6 +266,7 @@ export default function Portfolio({
           <Hero t={t} />
           <div id="resumen" className="cards">
             <section className="frame about" id="resumen-sobre">
+              <span aria-hidden="true" className="ambience" />
               {label(0)}
               <h2>{t.about}</h2>
               <p>{t.short}</p>
@@ -278,6 +279,7 @@ export default function Portfolio({
               </button>
             </section>
             <section className="frame skills" id="resumen-skills">
+              <span aria-hidden="true" className="ambience" />
               {label(1)}
               <h2>{t.stack}</h2>
               <button
@@ -306,6 +308,13 @@ export default function Portfolio({
               />
             </section>
             <section id="contacto" className="frame contact">
+              <span aria-hidden="true" className="ambience" />
+              <span className="petals" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
               {label(3)}
               <h2>{t.talk}</h2>
               <p>{t.question}</p>
@@ -344,6 +353,7 @@ export default function Portfolio({
             </section>
             {[education, certificates].map((list, i) => (
               <section key={i} id={ids[i + 5]} className="frame record">
+                <span aria-hidden="true" className="ambience" />
                 {label(i + 4)}
                 <div className="flex items-center gap-5">
                   {i ? <Award /> : <GraduationCap />}

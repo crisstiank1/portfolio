@@ -212,36 +212,19 @@ export const projects: Project[] = [
     },
     stack: ["React 19", "TypeScript", "Supabase"],
     overview: {
-      es: "Llevar las finanzas en hojas de cálculo toma tiempo y puede dar lugar a errores. Desarrollé FinTrack para reunir cuentas, movimientos, presupuestos y el plan mensual en un solo lugar.",
-      en: "Tracking finances in spreadsheets takes time and leaves room for errors. I built FinTrack to bring accounts, transactions, budgets and monthly planning together.",
+      es: "FinTrack es una aplicación web de finanzas personales que reúne tus cuentas, ingresos y gastos. Puedes definir presupuestos por categoría y comparar lo que planeaste gastar con lo que realmente gastaste durante el mes.",
+      en: "FinTrack is a personal finance web app that brings your accounts, income and expenses together. You can set budgets by category and compare your monthly plan with what you actually spent.",
     },
     role: {
-      es: "Puedes importar extractos CSV con detección de posibles duplicados y revisar los movimientos recurrentes en hojas de borradores. Tú revisas y confirmas cada movimiento antes de registrarlo.",
-      en: "CSV imports flag potential duplicates, and recurring transactions appear on draft sheets. You review and confirm each transaction before it is recorded.",
+      es: "Desarrollé la interfaz con React y TypeScript y usé Supabase para gestionar el acceso y almacenar los movimientos en PostgreSQL. Configuré los permisos para que cada persona solo pueda consultar y modificar sus propios datos.",
+      en: "I built the interface with React and TypeScript and used Supabase to manage sign-in and store transactions in PostgreSQL. I set up permissions so each person can only view and edit their own data.",
     },
     contributions: [
       {
-        area: { es: "Seguridad", en: "Security" },
+        area: { es: "Registro de movimientos", en: "Recording transactions" },
         text: {
-          es: "Configuré Row Level Security en las 18 tablas para que cada usuario solo acceda a sus datos y audité los permisos de las funciones SQL.",
-          en: "I configured Row Level Security on all 18 tables so users can only access their own data and audited SQL function permissions.",
-        },
-      },
-      {
-        area: { es: "Precisión", en: "Precision" },
-        text: {
-          es: "Guardo los importes como enteros en la unidad mínima de cada moneda para evitar errores de coma flotante.",
-          en: "I store amounts as integers in each currency’s smallest unit to avoid floating-point errors.",
-        },
-      },
-      {
-        area: {
-          es: "Pruebas e integración continua",
-          en: "Testing and continuous integration",
-        },
-        text: {
-          es: "Las 1777 pruebas automatizadas incluyen controles de accesibilidad con axe. En cada cambio, GitHub Actions ejecuta el linter, verifica los tipos, corre las pruebas y compila la aplicación. También valida las migraciones en una base de datos PostgreSQL limpia y ejecuta pruebas SQL de permisos y concurrencia.",
-          en: "The 1,777 automated tests include accessibility checks with axe. On every change, GitHub Actions runs lint, type checks, tests and the build. It also validates migrations on a clean PostgreSQL database and runs SQL tests for permissions and concurrency.",
+          es: "Diseñé un paso de revisión para evitar registros por error. Al importar un extracto CSV, FinTrack señala posibles duplicados. Los movimientos recurrentes también quedan como borradores hasta que los confirmas.",
+          en: "I added a review step to prevent accidental entries. When you import a CSV statement, FinTrack flags potential duplicates. Recurring transactions also stay in draft until you confirm them.",
         },
       },
     ],

@@ -1642,3 +1642,169 @@ footer .logo {
     padding: 8px 14px;
   }
 }
+.carousel {
+  background:
+    radial-gradient(ellipse at 20% 90%, #351454, transparent 65%), #0c071b;
+  box-shadow: inset 0 0 22px #8046bf22;
+}
+.frame:is(.about, .skills) {
+  --art:
+    linear-gradient(100deg, #090419ed 8%, #10072188 65%, transparent),
+    url(/circuits.svg) center/cover, #100522;
+}
+.ambience,
+.ambience::before,
+.ambience::after {
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  clip-path: inherit;
+}
+.ambience {
+  z-index: -1;
+  overflow: hidden;
+}
+.ambience::before,
+.ambience::after {
+  content: "";
+}
+:is(.about, .skills) .ambience::before {
+  mask: url(/circuits.svg) center/cover;
+  background: linear-gradient(
+      110deg,
+      transparent 40%,
+      #ae4eff 48%,
+      white 50%,
+      #f097ff 51%,
+      transparent 60%
+    )
+    100% center/300% 100%;
+}
+:is(.about, .skills) .ambience::after {
+  background: radial-gradient(ellipse at 76% 46%, #9a34ff4a, transparent 41%);
+}
+:is(.record, .contact) .ambience::before {
+  inset: 0 -25%;
+  background: url(/cloud-bank.svg) center/70% 100% repeat-x;
+  opacity: 0.14;
+  mask-image: linear-gradient(90deg, transparent 30%, black 72%);
+}
+.record .ambience::after {
+  background: radial-gradient(ellipse at 75% 70%, #c480ff32, transparent 31%);
+}
+.contact .ambience::after {
+  inset: 0;
+  background: inherit;
+  background: var(--art);
+  mask-image: radial-gradient(
+    ellipse 32% 42% at 100% 0%,
+    black 58%,
+    transparent
+  );
+  transform-origin: 100% 0;
+}
+.contact:before {
+  filter: brightness(1);
+}
+.contact .ambience {
+  background: radial-gradient(ellipse at 72% 65%, #ed70ff26, transparent 30%);
+}
+.contact .petals {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.petals i {
+  position: absolute;
+  top: -10px;
+  left: 88%;
+  width: 7px;
+  height: 4px;
+  border-radius: 90% 10%;
+  background: #ffaceb;
+  opacity: 0;
+}
+.petals i:nth-child(2) {
+  left: 76%;
+  animation-delay: -3s;
+}
+.petals i:nth-child(3) {
+  left: 98%;
+  animation-delay: -5s;
+}
+.petals i:nth-child(4) {
+  left: 83%;
+  animation-delay: -7s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.about, .skills) .ambience::before {
+    animation: signal 6s linear infinite;
+  }
+  :is(.about, .skills, .record) .ambience::after {
+    animation: halo 5s ease-in-out infinite alternate;
+  }
+  .record .ambience::before {
+    animation: mist 33s ease-in-out infinite alternate;
+    opacity: 0.08;
+  }
+  .contact .ambience::before {
+    animation: mist 19s ease-in-out infinite alternate;
+  }
+  .contact .ambience::after {
+    animation: breeze 5s ease-in-out infinite alternate;
+  }
+  .contact:before {
+    animation: lantern 6s ease-in-out infinite alternate;
+  }
+  .petals i {
+    animation-name: blossom;
+    animation-duration: 9s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+}
+@keyframes signal {
+  to {
+    background-position: 0 center;
+  }
+}
+@keyframes halo {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes mist {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(12%);
+  }
+}
+@keyframes breeze {
+  to {
+    transform: rotate(-1deg) scale(1.012);
+  }
+}
+@keyframes lantern {
+  to {
+    filter: brightness(1.16);
+  }
+}
+@keyframes blossom {
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-6vw, 12vh) rotate(190deg);
+  }
+  85% {
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-9vw, 45vh) rotate(420deg);
+    opacity: 0;
+  }
+}
