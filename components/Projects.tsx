@@ -59,10 +59,13 @@ export function Carousel({
         ) : (
           <Image
             unoptimized
-            width={260}
-            height={item.gallery ? 146 : 130}
+            style={item.coverAlt ? { height: "auto" } : undefined}
+            width={item.coverAlt ? 480 : 260}
+            height={item.coverAlt ? 270 : item.gallery ? 146 : 130}
             src={item.image}
-            alt={item.gallery?.[0].alt[lang] ?? t.preview}
+            alt={
+              item.coverAlt?.[lang] ?? item.gallery?.[0].alt[lang] ?? t.preview
+            }
           />
         )}
         <div>
@@ -119,7 +122,7 @@ function Gallery({
           />
         )}
       </a>
-      <div className={styles.thumbs}>
+      <div className={styles.thumbs} data-wrap={images.length > 6 || undefined}>
         {images.map((photo, i) => (
           <button
             key={photo.alt.es}
@@ -194,8 +197,9 @@ export function Details({
             <p>{p.overview[lang]}</p>
             <p>{p.role?.[lang]}</p>
             {p.contributions?.map(({ area, text }) => (
-              <p key={area}>
-                <b>{area}.</b> {text[lang]}
+              <p key={typeof area === "string" ? area : area.es}>
+                <b>{typeof area === "string" ? area : area[lang]}.</b>{" "}
+                {text[lang]}
               </p>
             ))}
             <h3>{t.tech}</h3>
@@ -247,6 +251,9 @@ export function Details({
           <a href={p.url} target="_blank" rel="noopener noreferrer">
             {t.visit}
           </a>
+        )}
+        {p.upcoming && (
+          <small className={styles.upcoming}>{p.upcoming[lang]}</small>
         )}
       </div>
       {p.gallery?.length ? (

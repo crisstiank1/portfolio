@@ -22,6 +22,8 @@ export type Local = { es: string; en: string };
 type Project = {
   name: string;
   image: string;
+  coverAlt?: Local;
+  upcoming?: Local;
   description?: Local;
   stack?: string[];
   url?: string;
@@ -37,7 +39,7 @@ type Project = {
   }[];
   role?: Local;
   overview?: Local;
-  contributions?: { area: string; text: Local }[];
+  contributions?: { area: string | Local; text: Local }[];
   technologies?: { name: string; icon: string }[];
   status?: Local;
 };
@@ -193,7 +195,232 @@ export const projects: Project[] = [
       },
     ],
   },
-  { name: "FinTrack", image: "/finance.svg" },
+  {
+    name: "FinTrack",
+    image: "/fintrack/12-480.webp",
+    coverAlt: {
+      es: "Panel principal de FinTrack en modo oscuro",
+      en: "FinTrack dashboard in dark mode",
+    },
+    description: {
+      es: "Registra ingresos y gastos, controla tus presupuestos y planifica el mes en varias monedas.",
+      en: "Track income and expenses, manage budgets and plan your month across currencies.",
+    },
+    stack: ["React 19", "TypeScript", "Supabase"],
+    status: {
+      es: "Proyecto propio · Full stack · En producción",
+      en: "Personal project · Full stack · In production",
+    },
+    overview: {
+      es: "Llevar las finanzas en hojas de cálculo toma tiempo y puede dar lugar a errores. Desarrollé FinTrack para reunir cuentas, movimientos, presupuestos y el plan mensual en un solo lugar.",
+      en: "Tracking finances in spreadsheets takes time and leaves room for errors. I built FinTrack to bring accounts, transactions, budgets and monthly planning together.",
+    },
+    role: {
+      es: "Puedes importar extractos CSV con detección de posibles duplicados y revisar los movimientos recurrentes en hojas de borradores. Tú revisas y confirmas cada movimiento antes de registrarlo.",
+      en: "CSV imports flag potential duplicates, and recurring transactions appear on draft sheets. You review and confirm each transaction before it is recorded.",
+    },
+    contributions: [
+      {
+        area: { es: "Seguridad", en: "Security" },
+        text: {
+          es: "Configuré Row Level Security en las 18 tablas para que cada usuario solo acceda a sus datos y audité los permisos de las funciones SQL.",
+          en: "I configured Row Level Security on all 18 tables so users can only access their own data and audited SQL function permissions.",
+        },
+      },
+      {
+        area: { es: "Precisión", en: "Precision" },
+        text: {
+          es: "Guardo los importes como enteros en la unidad mínima de cada moneda para evitar errores de coma flotante.",
+          en: "I store amounts as integers in each currency’s smallest unit to avoid floating-point errors.",
+        },
+      },
+      {
+        area: {
+          es: "Pruebas e integración continua",
+          en: "Testing and continuous integration",
+        },
+        text: {
+          es: "Las 1777 pruebas automatizadas incluyen controles de accesibilidad con axe. En cada cambio, GitHub Actions ejecuta el linter, verifica los tipos, corre las pruebas y compila la aplicación. También valida las migraciones en una base de datos PostgreSQL limpia y ejecuta pruebas SQL de permisos y concurrencia.",
+          en: "The 1,777 automated tests include accessibility checks with axe. On every change, GitHub Actions runs lint, type checks, tests and the build. It also validates migrations on a clean PostgreSQL database and runs SQL tests for permissions and concurrency.",
+        },
+      },
+    ],
+    technologies: [
+      { name: "React 19", icon: "/fintrack/react.svg" },
+      { name: "TypeScript", icon: "/docucloud/typescript.svg" },
+      { name: "Tailwind CSS", icon: "/docucloud/tailwindcss.svg" },
+      { name: "TanStack Query", icon: "/fintrack/reactquery.svg" },
+      { name: "Supabase", icon: "/fintrack/supabase.svg" },
+      { name: "PostgreSQL", icon: "/postgresql.svg" },
+      { name: "Cloudflare Workers", icon: "/fintrack/cloudflareworkers.svg" },
+      { name: "GitHub Actions", icon: "/fintrack/githubactions.svg" },
+      { name: "Vitest", icon: "/fintrack/vitest.svg" },
+    ],
+    url: "https://fintrack.win",
+    repo: "https://github.com/crisstiank1/FinTrack",
+    gallery: [
+      {
+        src: "/fintrack/02-1600.webp",
+        thumbnail: "/fintrack/02-480.webp",
+        height: 900,
+        alt: {
+          es: "Panel mensual con saldos, ingresos, gastos y ahorro",
+          en: "Monthly dashboard with balances, income, expenses and savings",
+        },
+        caption: {
+          es: "El resumen compara el ahorro y los gastos con los del mes anterior.",
+          en: "The dashboard compares savings and spending with the previous month.",
+        },
+      },
+      {
+        src: "/fintrack/03-1600.webp",
+        thumbnail: "/fintrack/03-480.webp",
+        height: 900,
+        alt: {
+          es: "Gráficas de ingresos y gastos con alertas de presupuesto",
+          en: "Income and expense charts with budget alerts",
+        },
+        caption: {
+          es: "Las gráficas desglosan los gastos por categoría y señalan los presupuestos superados.",
+          en: "Charts break down spending by category and flag budgets that have been exceeded.",
+        },
+      },
+      {
+        src: "/fintrack/07-1600.webp",
+        thumbnail: "/fintrack/07-480.webp",
+        height: 900,
+        alt: {
+          es: "Plan mensual con ingresos previstos y dinero disponible",
+          en: "Monthly plan showing expected income and available funds",
+        },
+        caption: {
+          es: "El plan mensual muestra cuánto dinero queda por asignar después de cubrir los gastos previstos.",
+          en: "The monthly plan shows how much is left to allocate after planned expenses.",
+        },
+      },
+      {
+        src: "/fintrack/08-1600.webp",
+        thumbnail: "/fintrack/08-480.webp",
+        height: 900,
+        alt: {
+          es: "Reparto del ingreso con importes previstos y reales por categoría",
+          en: "Income allocation with planned and actual amounts by category",
+        },
+        caption: {
+          es: "Compara lo que planeaste gastar con lo que gastaste en cada categoría.",
+          en: "Compare planned and actual spending in each category.",
+        },
+      },
+      {
+        src: "/fintrack/06-1600.webp",
+        thumbnail: "/fintrack/06-480.webp",
+        height: 900,
+        alt: {
+          es: "Presupuestos por categoría con barras de consumo y alertas",
+          en: "Category budgets with spending bars and alerts",
+        },
+        caption: {
+          es: "Cada barra muestra cuánto llevas gastado y te avisa si superas el límite.",
+          en: "Each bar shows how much you have spent and warns you when you go over budget.",
+        },
+      },
+      {
+        src: "/fintrack/09-1600.webp",
+        thumbnail: "/fintrack/09-480.webp",
+        height: 900,
+        alt: {
+          es: "Vista previa de un extracto CSV con posibles duplicados señalados",
+          en: "CSV statement preview with potential duplicates flagged",
+        },
+        caption: {
+          es: "Antes de importar un extracto puedes revisar las filas y excluir posibles duplicados.",
+          en: "Review rows and exclude potential duplicates before importing a statement.",
+        },
+      },
+      {
+        src: "/fintrack/05-1600.webp",
+        thumbnail: "/fintrack/05-480.webp",
+        height: 900,
+        alt: {
+          es: "Lista de movimientos y opciones para registrar transferencias entre cuentas",
+          en: "Transaction list and controls for transfers between accounts",
+        },
+        caption: {
+          es: "Registra ingresos, gastos y transferencias entre cuentas sin mezclar los totales de distintas monedas.",
+          en: "Record income, expenses and transfers between accounts while keeping currency totals separate.",
+        },
+      },
+      {
+        src: "/fintrack/11-1600.webp",
+        thumbnail: "/fintrack/11-480.webp",
+        height: 900,
+        alt: {
+          es: "Libro financiero con filtros y opción de exportar a CSV",
+          en: "Financial ledger with filters and CSV export",
+        },
+        caption: {
+          es: "Filtra los movimientos del libro y exporta los resultados a CSV.",
+          en: "Filter ledger entries and export the results to CSV.",
+        },
+      },
+      {
+        src: "/fintrack/10-1600.webp",
+        thumbnail: "/fintrack/10-480.webp",
+        height: 900,
+        alt: {
+          es: "Hoja de borradores con movimientos pendientes de confirmación",
+          en: "Draft sheet with transactions awaiting confirmation",
+        },
+        caption: {
+          es: "Los movimientos recurrentes aparecen como borradores. Solo se registran cuando los confirmas.",
+          en: "Recurring transactions appear as drafts. They are recorded only after you confirm them.",
+        },
+      },
+      {
+        src: "/fintrack/04-1600.webp",
+        thumbnail: "/fintrack/04-480.webp",
+        height: 900,
+        alt: {
+          es: "Cuentas agrupadas por moneda con sus saldos respectivos",
+          en: "Accounts grouped by currency with individual balances",
+        },
+        caption: {
+          es: "Consulta el saldo de cada cuenta en su moneda original.",
+          en: "Check each account balance in its original currency.",
+        },
+      },
+      {
+        src: "/fintrack/12-1600.webp",
+        thumbnail: "/fintrack/12-480.webp",
+        height: 900,
+        alt: {
+          es: "Panel principal de FinTrack en modo oscuro",
+          en: "FinTrack dashboard in dark mode",
+        },
+        caption: {
+          es: "Puedes alternar entre los modos claro y oscuro en escritorio y móvil.",
+          en: "Switch between light and dark modes on desktop and mobile.",
+        },
+      },
+      {
+        src: "/fintrack/01-1600.webp",
+        thumbnail: "/fintrack/01-480.webp",
+        height: 900,
+        alt: {
+          es: "Inicio de sesión de FinTrack con correo y contraseña",
+          en: "FinTrack sign-in screen with email and password fields",
+        },
+        caption: {
+          es: "El acceso a las cuentas personales se gestiona con Supabase Auth.",
+          en: "Supabase Auth handles sign-in for personal accounts.",
+        },
+      },
+    ],
+    upcoming: {
+      es: "Próximamente: FinTrack Coach, un asistente con IA que responderá preguntas sobre tus finanzas, con consentimiento explícito y límite de uso.",
+      en: "Coming soon: FinTrack Coach, an AI assistant that will answer questions about your finances with your explicit consent and a usage limit.",
+    },
+  },
 ];
 type RecordItem = {
   name: string;

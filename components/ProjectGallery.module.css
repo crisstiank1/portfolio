@@ -147,3 +147,24 @@
 .stack:has(button:focus-visible) button:not(:focus) span {
   visibility: hidden;
 }
+
+.thumbs[data-wrap] {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.thumbs[data-wrap] button {
+  aspect-ratio: 16/9;
+  min-width: 0;
+  width: 100%;
+}
+.upcoming {
+  display: block;
+  margin-top: 1.5em;
+  color: #dcc6f6;
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  .thumbs[data-wrap] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
