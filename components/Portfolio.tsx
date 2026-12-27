@@ -68,7 +68,6 @@ function CircuitLights() {
           ].map((d, i) => (
             <g
               key={d}
-
               style={{
                 animationDelay: -(i * 2.7 + angle / 60) + "s",
                 animationDuration: 8 + i + "s",
@@ -80,8 +79,10 @@ function CircuitLights() {
                   d={d}
                   pathLength="100"
                   strokeDasharray={length + " " + (100 - length)}
-                  style={{ "--tail": length - 0.06 } as React.CSSProperties}
-                  strokeDashoffset={length - 0.06}
+                  style={
+                    { "--tail": length - 0.06 + "px" } as React.CSSProperties
+                  }
+                  strokeDashoffset="0"
                 />
               ))}
             </g>
@@ -382,12 +383,7 @@ export default function Portfolio({
               </button>
               <Row />
             </section>
-            <section
-              id="resumen-proyectos"
-              className="frame projects landscape"
-            >
-              <span aria-hidden="true" className="ambience" />
-              <RiverScene filterId="projectWater" />
+            <section id="resumen-proyectos" className="frame projects">
               {label(2)}
               <h2>{t.work}</h2>
               <Carousel

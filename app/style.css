@@ -432,6 +432,12 @@ img[src="/github.svg"] {
   filter: brightness(0) invert(1);
 }
 
+.projects {
+  --art:
+    linear-gradient(#6d31b01c 1px, transparent 1px) 0 0/27px 27px,
+    linear-gradient(90deg, #6d31b01c 1px, transparent 1px) 0 0/27px 27px,
+    radial-gradient(ellipse at bottom, #220e42, #080314);
+}
 .carousel,
 .slide,
 .dots,
@@ -1283,7 +1289,7 @@ footer .logo {
 
 @keyframes trace {
   to {
-    stroke-dashoffset: calc(var(--tail) - 100);
+    stroke-dashoffset: calc(var(--tail) - 100px);
   }
 }
 @keyframes moonlight {
@@ -1763,8 +1769,11 @@ footer .logo {
   }
 }
 @keyframes travel {
+  from {
+    stroke-dashoffset: var(--tail);
+  }
   to {
-    stroke-dashoffset: -100;
+    stroke-dashoffset: calc(var(--tail) - 100px);
   }
 }
 @keyframes drift {
