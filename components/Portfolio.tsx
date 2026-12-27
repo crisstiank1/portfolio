@@ -553,7 +553,10 @@ export default function Portfolio({
       <footer>
         <Logo />
         <i />
-        Cristian Rueda <span className="ml-auto">© {year}</span>
+        <span>© {year} Cristian Rueda</span>
+        <a className="to-top" href="#inicio">
+          {t.top} <span aria-hidden="true">↑</span>
+        </a>
       </footer>
     </MotionConfig>
   );

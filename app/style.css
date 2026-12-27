@@ -1289,7 +1289,7 @@ footer .logo {
 
 @keyframes trace {
   to {
-    stroke-dashoffset: calc(var(--tail) - 100px);
+    stroke-dashoffset: -100;
   }
 }
 @keyframes moonlight {
@@ -1828,5 +1828,30 @@ footer .logo {
 @media (prefers-reduced-motion: reduce) {
   .water {
     display: none;
+  }
+}
+
+footer .to-top {
+  margin-left: auto;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.to-top span {
+  color: #df7aff;
+  font-size: 1.35em;
+}
+.to-top:hover {
+  color: #efabff;
+}
+@media (max-width: 480px) {
+  footer {
+    font-size: clamp(12px, 3.35vw, 15px);
+    padding-inline: 3%;
+  }
+  footer .logo {
+    height: 38px;
   }
 }
