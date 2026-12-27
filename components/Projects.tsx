@@ -176,7 +176,7 @@ export function Details({
         <h2>{p.name}</h2>
         {p.overview ? (
           <>
-            <strong>{p.status?.[lang]}</strong>
+            {p.status && <strong>{p.status[lang]}</strong>}
             {p.repoCreatedAt && (
               <div className={styles.created}>
                 <CalendarDays aria-hidden="true" />

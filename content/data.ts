@@ -207,10 +207,6 @@ export const projects: Project[] = [
       en: "Track income and expenses, manage budgets and plan your month across currencies.",
     },
     stack: ["React 19", "TypeScript", "Supabase"],
-    status: {
-      es: "Aplicación web de finanzas personales · Full stack",
-      en: "Personal finance web app · Full stack",
-    },
     overview: {
       es: "Llevar las finanzas en hojas de cálculo toma tiempo y puede dar lugar a errores. Desarrollé FinTrack para reunir cuentas, movimientos, presupuestos y el plan mensual en un solo lugar.",
       en: "Tracking finances in spreadsheets takes time and leaves room for errors. I built FinTrack to bring accounts, transactions, budgets and monthly planning together.",

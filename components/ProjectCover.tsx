@@ -39,12 +39,12 @@ export default function ProjectCover({
     >
       <defs>
         <radialGradient id={id + "-sky"} cx="77%" cy="45%" r="82%">
-          <stop stopColor={finance ? "#78207a" : "#074ab3"} />
-          <stop offset=".55" stopColor={finance ? "#301034" : "#031c49"} />
+          <stop stopColor={finance ? "#571039" : "#074ab3"} />
+          <stop offset=".55" stopColor={finance ? "#270d24" : "#031c49"} />
           <stop offset="1" stopColor={finance ? "#0d0814" : "#020819"} />
         </radialGradient>
         <linearGradient id={id + "-light"}>
-          <stop stopColor={finance ? "#a445ed" : "#185fff"} />
+          <stop stopColor={finance ? "#eb0975" : "#185fff"} />
           <stop offset=".45" stopColor={finance ? "#ffbce7" : "#80edff"} />
           <stop offset="1" stopColor={finance ? "#f343a0" : "#147aff"} />
         </linearGradient>
@@ -64,7 +64,7 @@ export default function ProjectCover({
       </defs>
       <rect width="520" height="292" fill={"url(#" + id + "-sky)"} />
       <rect width="520" height="292" fill={"url(#" + id + "-grid)"} />
-      <g fill="none" stroke={finance ? "#c150dc" : "#388afc"} opacity=".6">
+      <g fill="none" stroke={finance ? "#ef4189" : "#388afc"} opacity=".6">
         <path d="M0 36H99l13 13h53M0 46h94l13 13h23M520 34h-55l-16 16h-21M520 246h-46l-14 14h-75" />
         <g fill={finance ? "#ffabe0" : "#8ddcff"}>
           {[
@@ -77,7 +77,7 @@ export default function ProjectCover({
           ))}
         </g>
       </g>
-      <g fill="none" stroke={finance ? "#e470ef" : "#43baff"}>
+      <g fill="none" stroke={finance ? "#ff689b" : "#43baff"}>
         <g className={styles.far}>
           {Array.from({ length: 8 }, (_, i) => (
             <path
@@ -96,10 +96,10 @@ export default function ProjectCover({
               stroke={
                 i === 0
                   ? finance
-                    ? "#ffa3e3"
+                    ? "#ff83b7"
                     : "#9aedff"
                   : finance
-                    ? "#d43da9"
+                    ? "#ed2e87"
                     : "#228cff"
               }
               d={wave(250 + i * 2, 42 - i * 3, 60 - i * 8)}
@@ -107,13 +107,43 @@ export default function ProjectCover({
           ))}
         </g>
       </g>
-      <image
-        href={finance ? "/fintrack/brand.webp" : "/docucloud/brand.webp"}
-        x={finance ? 329 : 316}
-        y="57"
-        width="192"
-        height="161"
-      />
+      {finance ? (
+        <g
+          transform="translate(341 66) scale(.72)"
+          fill={"url(#" + id + "-pink)"}
+        >
+          <linearGradient
+            id={id + "-pink"}
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="196"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stopColor="#ff638e" />
+            <stop offset="1" stopColor="#ee0077" />
+          </linearGradient>
+          <rect
+            x="11.5"
+            y="11.5"
+            width="197"
+            height="173"
+            rx="43.5"
+            fill="white"
+            stroke={"url(#" + id + "-pink)"}
+            strokeWidth="23"
+          />
+          <path d="M16 155L74 91Q82 82 91 91L114 114L151 70L143 65Q134 57 146 52L180 42Q193 39 191 53L188 86Q186 99 176 91L169 85L124 138Q115 148 105 139L83 116L31 174Z" />
+        </g>
+      ) : (
+        <image
+          href="/docucloud/brand.webp"
+          x="316"
+          y="57"
+          width="192"
+          height="161"
+        />
+      )}
       <text
         x="24"
         y="130"
@@ -127,7 +157,7 @@ export default function ProjectCover({
       >
         {finance ? (
           <>
-            Fin<tspan fill="#f17cda">Track</tspan>
+            Fin<tspan fill="#ff5997">Track</tspan>
           </>
         ) : (
           <>
