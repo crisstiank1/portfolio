@@ -6,8 +6,8 @@ export const socials = [
 export const categories = [
   ["Java", "Spring Boot", "C#", ".NET", "Kotlin"],
   ["HTML", "CSS", "JavaScript", "React", "Vue.js", "Bootstrap", "Tailwind CSS"],
-  ["SQL", "PostgreSQL", "MySQL"],
-  ["AWS", "Docker", "Ubuntu"],
+  ["SQL", "PostgreSQL", "MySQL", "NoSQL", "MongoDB"],
+  ["AWS", "Docker", "Linux", "Ubuntu"],
   ["Git", "GitHub"],
   ["Postman", "Figma", "VS Code"],
   ["Unity", "Roblox Studio"],
