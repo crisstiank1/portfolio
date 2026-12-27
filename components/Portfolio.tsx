@@ -66,15 +66,25 @@ function CircuitLights() {
             "M102 27h98l33 33h152l34-34h85l52 52h124",
             "M0 40h95l56 56h529",
           ].map((d, i) => (
-            <path
+            <g
               key={d}
-              d={d}
-              pathLength="100"
+
               style={{
                 animationDelay: -(i * 2.7 + angle / 60) + "s",
                 animationDuration: 8 + i + "s",
               }}
-            />
+            >
+              {[6, 3, 1, 0.06].map((length) => (
+                <path
+                  key={length}
+                  d={d}
+                  pathLength="100"
+                  strokeDasharray={length + " " + (100 - length)}
+                  style={{ "--tail": length - 0.06 } as React.CSSProperties}
+                  strokeDashoffset={length - 0.06}
+                />
+              ))}
+            </g>
           ))}
         </g>
       ))}

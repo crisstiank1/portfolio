@@ -1283,7 +1283,7 @@ footer .logo {
 
 @keyframes trace {
   to {
-    stroke-dashoffset: -100;
+    stroke-dashoffset: calc(var(--tail) - 100);
   }
 }
 @keyframes moonlight {
@@ -1647,13 +1647,26 @@ footer .logo {
   stroke: #ffcbff;
   stroke-width: 2.7;
   stroke-linecap: round;
-  stroke-dasharray: 0.08 99.92;
-  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 5px #ff65ff)
-    drop-shadow(0 0 9px #bf27ff);
+  filter: drop-shadow(0 0 3px #fa59ff) drop-shadow(0 0 7px #c026ff);
 }
-.traces g:last-child {
-  stroke-dashoffset: -44;
+.traces path:first-child {
+  stroke: #bb43ff;
+  stroke-width: 1.5;
+  opacity: 0.38;
 }
+.traces path:nth-child(2) {
+  stroke: #ec75ff;
+  stroke-width: 1.6;
+  opacity: 0.68;
+}
+.traces path:nth-child(3) {
+  stroke: #ffb5ff;
+  stroke-width: 1.8;
+}
+.traces path:last-child {
+  stroke: white;
+}
+
 .landscape {
   --art:
     linear-gradient(90deg, #080413f7, #10052380 46%, transparent 85%),
@@ -1722,30 +1735,10 @@ footer .logo {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .frame:is(.about, .skills)::before {
-    background-image:
-      linear-gradient(
-        105deg,
-        transparent 40%,
-        #b24cff40 49%,
-        #ffdfff55 50%,
-        transparent 60%
-      ),
-      linear-gradient(100deg, #090419ed 8%, #10072188 65%, transparent),
-      url(/circuits.svg);
-    background-size:
-      300% 100%,
-      cover,
-      cover;
-    background-position:
-      100% center,
-      center,
-      center;
-    background-color: #100522;
-    animation: traceLight 7s linear infinite;
-  }
-  .traces path {
+  .traces > g > g path {
     animation: travel linear infinite;
+    animation-duration: inherit;
+    animation-delay: inherit;
   }
   .ambience:not(.traces)::before {
     animation: drift 14s ease-in-out infinite alternate;
@@ -1823,14 +1816,6 @@ footer .logo {
   }
 }
 
-@keyframes traceLight {
-  to {
-    background-position:
-      0 center,
-      center,
-      center;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .water {
     display: none;
