@@ -418,6 +418,31 @@ strong {
   padding: 6px 2px;
   line-height: 1.13;
 }
+.tech li {
+  position: relative;
+}
+.tech li button {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: inherit;
+}
+.tech li button span {
+  display: none;
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  font-size: clamp(11px, 0.88vw, 15px);
+  color: #f4deff;
+}
+.tech li button:is(:hover, :focus):not([data-dismissed]) span {
+  display: block;
+}
+.tech li button:is(:hover, :focus):not([data-dismissed]) img {
+  transform: translateY(-9px);
+}
 .tech li:hover {
   transform: translateY(-4px);
   border-color: #ce7cff;

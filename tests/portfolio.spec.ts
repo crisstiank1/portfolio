@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { messages } from "../content/messages";
-import { projects, email, socials, featured, categories } from "../content/data";
+import {
+  projects,
+  email,
+  socials,
+  featured,
+  categories,
+} from "../content/data";
 const t = messages.es;
 test.beforeEach(async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -32,6 +38,15 @@ test("navigation, language, metadata and CV", async ({ page, isMobile }) => {
 });
 test("skills and projects", async ({ page, isMobile }) => {
   await expect(page.locator("#resumen-skills li")).toHaveText(featured);
+  const icon = page.locator("#resumen-skills button[aria-label]").first();
+  const name = icon.locator("span");
+  await expect(name).toBeHidden();
+  if (isMobile) await icon.tap();
+  else await icon.hover();
+  await expect(name).toBeVisible();
+  await icon.focus();
+  await page.keyboard.press("Escape");
+  await expect(name).toBeHidden();
   await page.getByText(t.all).click();
   await expect(page.locator(".detail li")).toHaveText(categories.flat());
   await page.keyboard.press("Escape");
@@ -172,7 +187,9 @@ test("HUD, depth and visibility", async ({ page, isMobile }) => {
 test("full sections share the document and restore the overview", async ({
   page,
 }) => {
-  const trigger = page.locator("#resumen-skills button");
+  const trigger = page
+    .locator("#resumen-skills")
+    .getByRole("button", { name: t.all });
   await trigger.scrollIntoViewIfNeeded();
   const start = await page.evaluate(() => scrollY);
   await trigger.click();

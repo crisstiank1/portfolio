@@ -28,14 +28,31 @@ export function Row({ items = featured }: { items?: string[] }) {
     <ul className="tech flex">
       {items.map((name) => (
         <li key={name}>
-          <Image
-            unoptimized
-            width={46}
-            height={46}
-            alt=""
-            src={"/" + (icons[name] || name.toLowerCase()) + ".svg"}
-          />
-          {name}
+          <button
+            type="button"
+            aria-label={name}
+            onClick={(e) => e.currentTarget.focus()}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Escape" &&
+                e.currentTarget.querySelector("span")?.checkVisibility()
+              ) {
+                e.stopPropagation();
+                e.currentTarget.dataset.dismissed = "true";
+              }
+            }}
+            onFocus={(e) => delete e.currentTarget.dataset.dismissed}
+            onPointerEnter={(e) => delete e.currentTarget.dataset.dismissed}
+          >
+            <Image
+              unoptimized
+              width={46}
+              height={46}
+              alt=""
+              src={"/" + (icons[name] || name.toLowerCase()) + ".svg"}
+            />
+            <span aria-hidden="true">{name}</span>
+          </button>
         </li>
       ))}
     </ul>
