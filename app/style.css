@@ -432,12 +432,6 @@ img[src="/github.svg"] {
   filter: brightness(0) invert(1);
 }
 
-.projects {
-  --art:
-    linear-gradient(#6d31b01c 1px, transparent 1px) 0 0/27px 27px,
-    linear-gradient(90deg, #6d31b01c 1px, transparent 1px) 0 0/27px 27px,
-    radial-gradient(ellipse at bottom, #220e42, #080314);
-}
 .carousel,
 .slide,
 .dots,
@@ -1632,7 +1626,7 @@ footer .logo {
     radial-gradient(ellipse at 20% 90%, #351454, transparent 65%), #0c071b;
   box-shadow: inset 0 0 22px #8046bf22;
 }
-.frame:is(.about, .skills) {
+.frame:is(.about, .skills, .projects) {
   --art:
     linear-gradient(100deg, #090419ed 8%, #10072188 65%, transparent),
     url(/circuits.svg) center/cover, #100522;

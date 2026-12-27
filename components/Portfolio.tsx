@@ -384,6 +384,7 @@ export default function Portfolio({
               <Row />
             </section>
             <section id="resumen-proyectos" className="frame projects">
+              <CircuitLights />
               {label(2)}
               <h2>{t.work}</h2>
               <Carousel
